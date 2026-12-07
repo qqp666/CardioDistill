@@ -1,0 +1,26 @@
+# Python environments & caches
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+/dist/
+/build/
+
+# Large raw/processed datasets & intermediate training checkpoints/predictions (keep canonical checkpoints/ & demo_assets/ tracked)
+/data/
+/experiments/raw_runs/
+/checkpoints/runs/
+/experiments/results/preds/
+
+# Frontend build & dependencies (keep frontend/dist/ tracked for zero-Node quick start)
+/frontend/node_modules/
+/frontend/tsconfig.tsbuildinfo
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

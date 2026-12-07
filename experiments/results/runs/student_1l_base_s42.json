@@ -1,0 +1,295 @@
+{
+  "run_name": "student_1l_base_s42",
+  "seed": 42,
+  "params": 742405,
+  "in_channels": 1,
+  "base_channels": 32,
+  "lead_indices": [
+    0
+  ],
+  "temperature": null,
+  "lambda_resp": 0.0,
+  "lambda_feat": 0.0,
+  "use_confidence_gate": false,
+  "group": "Student-1L-Base",
+  "best_epoch": 11,
+  "best_val_macro_auroc": 0.8395064602356754,
+  "total_train_sec": 171.08,
+  "peak_vram_mb": 328.7,
+  "optimal_thresholds": [
+    0.36,
+    0.4,
+    0.32,
+    0.42,
+    0.28
+  ],
+  "val_metrics": {
+    "macro_auroc": 0.8395064602356754,
+    "macro_auprc": 0.645844643848448,
+    "macro_f1": 0.5772480996123324,
+    "ece": 0.012363568334410593,
+    "per_class_auroc": {
+      "NORM": 0.8854699952963104,
+      "MI": 0.8075175268668419,
+      "STTC": 0.8801457092557214,
+      "CD": 0.8252488543827127,
+      "HYP": 0.7991502153767902
+    },
+    "per_class_auprc": {
+      "NORM": 0.8334627674415811,
+      "MI": 0.601164048583758,
+      "STTC": 0.686346743174682,
+      "CD": 0.7026174033098356,
+      "HYP": 0.40563225673238285
+    },
+    "per_class_f1": {
+      "NORM": 0.7844342037890425,
+      "MI": 0.5339168490153173,
+      "STTC": 0.6455223880597015,
+      "CD": 0.5831265508684863,
+      "HYP": 0.3392405063291139
+    },
+    "thresholds": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "test_metrics": {
+    "macro_auroc": 0.8339689909125856,
+    "macro_auprc": 0.6504665252490225,
+    "macro_f1": 0.6110264128298929,
+    "ece": 0.015231488047096878,
+    "per_class_auroc": {
+      "NORM": 0.8883292708890018,
+      "MI": 0.7911680235187697,
+      "STTC": 0.8772361079030153,
+      "CD": 0.8119814108536161,
+      "HYP": 0.8011301413985248
+    },
+    "per_class_auprc": {
+      "NORM": 0.8420878580405228,
+      "MI": 0.5719886590136988,
+      "STTC": 0.6996310094962915,
+      "CD": 0.6900664609821178,
+      "HYP": 0.4485586387124814
+    },
+    "per_class_f1": {
+      "NORM": 0.7996331957817515,
+      "MI": 0.5435992578849722,
+      "STTC": 0.6661341853035144,
+      "CD": 0.5804988662131519,
+      "HYP": 0.46526655896607433
+    },
+    "thresholds": [
+      0.36000001430511475,
+      0.4000000059604645,
+      0.3199999928474426,
+      0.41999998688697815,
+      0.2800000011920929
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.455063587249215,
+      "train_task": 0.455063587249215,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8194074072031704,
+      "val_macro_auprc": 0.6102368672548465,
+      "epoch_sec": 11.695822299996507
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4083102298761482,
+      "train_task": 0.4083102298761482,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8246441571248561,
+      "val_macro_auprc": 0.6192503997710437,
+      "epoch_sec": 10.179645199998049
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.39846988533859823,
+      "train_task": 0.39846988533859823,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8287225425341559,
+      "val_macro_auprc": 0.6311084772684777,
+      "epoch_sec": 9.391396499995608
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3917140066623688,
+      "train_task": 0.3917140066623688,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8307064583358444,
+      "val_macro_auprc": 0.6315470941435781,
+      "epoch_sec": 9.356032499999856
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.38635863941996845,
+      "train_task": 0.38635863941996845,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8326980703049376,
+      "val_macro_auprc": 0.6374393201574963,
+      "epoch_sec": 9.337349199995515
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.38471562849051916,
+      "train_task": 0.38471562849051916,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8343707151034406,
+      "val_macro_auprc": 0.6420739847789411,
+      "epoch_sec": 9.445297100006428
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.37877504638771514,
+      "train_task": 0.37877504638771514,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8354115330785158,
+      "val_macro_auprc": 0.6405048572977489,
+      "epoch_sec": 9.219577600000775
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.37822843065012746,
+      "train_task": 0.37822843065012746,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8352002283415911,
+      "val_macro_auprc": 0.6405165592756725,
+      "epoch_sec": 9.166438699998253
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.37426706614779004,
+      "train_task": 0.37426706614779004,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8347097587459806,
+      "val_macro_auprc": 0.6421021445456813,
+      "epoch_sec": 9.467565900005866
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.37281171888557835,
+      "train_task": 0.37281171888557835,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.836933075080305,
+      "val_macro_auprc": 0.64309011325686,
+      "epoch_sec": 9.398773999993864
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.3708477220428524,
+      "train_task": 0.3708477220428524,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8395064602356754,
+      "val_macro_auprc": 0.645844643848448,
+      "epoch_sec": 9.55840779999562
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.36760427813921404,
+      "train_task": 0.36760427813921404,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8375977922527147,
+      "val_macro_auprc": 0.6452881827364259,
+      "epoch_sec": 9.588599700000486
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.3655797223101801,
+      "train_task": 0.3655797223101801,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8387860483251475,
+      "val_macro_auprc": 0.6499170636127987,
+      "epoch_sec": 9.524441399997158
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.3627236487705316,
+      "train_task": 0.3627236487705316,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8345145668700346,
+      "val_macro_auprc": 0.6393611730875008,
+      "epoch_sec": 9.299724600001355
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.3636477433923465,
+      "train_task": 0.3636477433923465,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8382127312234774,
+      "val_macro_auprc": 0.6450461399896004,
+      "epoch_sec": 9.272787399997469
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.3592354886567415,
+      "train_task": 0.3592354886567415,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8383091072724508,
+      "val_macro_auprc": 0.6478888988415789,
+      "epoch_sec": 9.197930199996335
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.3571573122223811,
+      "train_task": 0.3571573122223811,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8372230718536106,
+      "val_macro_auprc": 0.6420976052789419,
+      "epoch_sec": 8.92547139999806
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.3551445369845006,
+      "train_task": 0.3551445369845006,
+      "train_resp": 0.0,
+      "train_feat": 0.0,
+      "gate_mean": 1.0,
+      "val_macro_auroc": 0.8394884251007424,
+      "val_macro_auprc": 0.6481827030447631,
+      "epoch_sec": 8.887234000001627
+    }
+  ],
+  "checkpoint_path": "checkpoints\\runs\\student_1l_base_s42.pt"
+}

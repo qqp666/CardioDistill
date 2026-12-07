@@ -1,0 +1,462 @@
+{
+  "student_1l_base": {
+    "baseline_wander": {
+      "clean": {
+        "macro_auroc_mean": 0.8347,
+        "macro_auroc_std": 0.0017,
+        "mi_auroc_mean": 0.7892,
+        "sttc_auroc_mean": 0.8775,
+        "per_seed": [
+          0.834,
+          0.8367,
+          0.8334
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.835,
+        "macro_auroc_std": 0.0015,
+        "mi_auroc_mean": 0.7894,
+        "sttc_auroc_mean": 0.8777,
+        "per_seed": [
+          0.8346,
+          0.8367,
+          0.8337
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8352,
+        "macro_auroc_std": 0.0016,
+        "mi_auroc_mean": 0.7892,
+        "sttc_auroc_mean": 0.8777,
+        "per_seed": [
+          0.8351,
+          0.8369,
+          0.8336
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.8349,
+        "macro_auroc_std": 0.0017,
+        "mi_auroc_mean": 0.7876,
+        "sttc_auroc_mean": 0.8776,
+        "per_seed": [
+          0.835,
+          0.8366,
+          0.8332
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8331,
+        "macro_auroc_std": 0.0015,
+        "mi_auroc_mean": 0.7833,
+        "sttc_auroc_mean": 0.8766,
+        "per_seed": [
+          0.8331,
+          0.8347,
+          0.8317
+        ]
+      }
+    },
+    "emg": {
+      "clean": {
+        "macro_auroc_mean": 0.8347,
+        "macro_auroc_std": 0.0017,
+        "mi_auroc_mean": 0.7892,
+        "sttc_auroc_mean": 0.8775,
+        "per_seed": [
+          0.834,
+          0.8367,
+          0.8334
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.8349,
+        "macro_auroc_std": 0.0016,
+        "mi_auroc_mean": 0.7895,
+        "sttc_auroc_mean": 0.8774,
+        "per_seed": [
+          0.8342,
+          0.8368,
+          0.8338
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8346,
+        "macro_auroc_std": 0.0013,
+        "mi_auroc_mean": 0.7896,
+        "sttc_auroc_mean": 0.8768,
+        "per_seed": [
+          0.8342,
+          0.8361,
+          0.8336
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.8329,
+        "macro_auroc_std": 0.001,
+        "mi_auroc_mean": 0.7866,
+        "sttc_auroc_mean": 0.8755,
+        "per_seed": [
+          0.8328,
+          0.834,
+          0.8321
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8272,
+        "macro_auroc_std": 0.001,
+        "mi_auroc_mean": 0.7756,
+        "sttc_auroc_mean": 0.8717,
+        "per_seed": [
+          0.8262,
+          0.8282,
+          0.8274
+        ]
+      }
+    },
+    "powerline_50hz": {
+      "clean": {
+        "macro_auroc_mean": 0.8347,
+        "macro_auroc_std": 0.0017,
+        "mi_auroc_mean": 0.7892,
+        "sttc_auroc_mean": 0.8775,
+        "per_seed": [
+          0.834,
+          0.8367,
+          0.8334
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.8347,
+        "macro_auroc_std": 0.0016,
+        "mi_auroc_mean": 0.7896,
+        "sttc_auroc_mean": 0.8772,
+        "per_seed": [
+          0.834,
+          0.8365,
+          0.8335
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8345,
+        "macro_auroc_std": 0.0014,
+        "mi_auroc_mean": 0.7898,
+        "sttc_auroc_mean": 0.8767,
+        "per_seed": [
+          0.8341,
+          0.836,
+          0.8334
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.8332,
+        "macro_auroc_std": 0.0015,
+        "mi_auroc_mean": 0.7873,
+        "sttc_auroc_mean": 0.8754,
+        "per_seed": [
+          0.8334,
+          0.8346,
+          0.8317
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8266,
+        "macro_auroc_std": 0.0031,
+        "mi_auroc_mean": 0.7768,
+        "sttc_auroc_mean": 0.8701,
+        "per_seed": [
+          0.8247,
+          0.8302,
+          0.8248
+        ]
+      }
+    },
+    "combined": {
+      "clean": {
+        "macro_auroc_mean": 0.8347,
+        "macro_auroc_std": 0.0017,
+        "mi_auroc_mean": 0.7892,
+        "sttc_auroc_mean": 0.8775,
+        "per_seed": [
+          0.834,
+          0.8367,
+          0.8334
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.8348,
+        "macro_auroc_std": 0.0021,
+        "mi_auroc_mean": 0.7898,
+        "sttc_auroc_mean": 0.8775,
+        "per_seed": [
+          0.8338,
+          0.8371,
+          0.8333
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8347,
+        "macro_auroc_std": 0.0021,
+        "mi_auroc_mean": 0.7902,
+        "sttc_auroc_mean": 0.8773,
+        "per_seed": [
+          0.834,
+          0.8371,
+          0.8331
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.834,
+        "macro_auroc_std": 0.0018,
+        "mi_auroc_mean": 0.7892,
+        "sttc_auroc_mean": 0.8765,
+        "per_seed": [
+          0.8339,
+          0.8358,
+          0.8322
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8303,
+        "macro_auroc_std": 0.0014,
+        "mi_auroc_mean": 0.7829,
+        "sttc_auroc_mean": 0.874,
+        "per_seed": [
+          0.8308,
+          0.8314,
+          0.8287
+        ]
+      }
+    }
+  },
+  "cardiodistill_1l": {
+    "baseline_wander": {
+      "clean": {
+        "macro_auroc_mean": 0.8357,
+        "macro_auroc_std": 0.0005,
+        "mi_auroc_mean": 0.7875,
+        "sttc_auroc_mean": 0.8803,
+        "per_seed": [
+          0.836,
+          0.836,
+          0.8351
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.8361,
+        "macro_auroc_std": 0.0005,
+        "mi_auroc_mean": 0.7884,
+        "sttc_auroc_mean": 0.8805,
+        "per_seed": [
+          0.8365,
+          0.836,
+          0.8356
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8362,
+        "macro_auroc_std": 0.0006,
+        "mi_auroc_mean": 0.7886,
+        "sttc_auroc_mean": 0.8805,
+        "per_seed": [
+          0.837,
+          0.836,
+          0.8357
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.836,
+        "macro_auroc_std": 0.0009,
+        "mi_auroc_mean": 0.7876,
+        "sttc_auroc_mean": 0.8803,
+        "per_seed": [
+          0.8369,
+          0.8359,
+          0.8351
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8347,
+        "macro_auroc_std": 0.0013,
+        "mi_auroc_mean": 0.7845,
+        "sttc_auroc_mean": 0.8799,
+        "per_seed": [
+          0.8357,
+          0.8352,
+          0.8333
+        ]
+      }
+    },
+    "emg": {
+      "clean": {
+        "macro_auroc_mean": 0.8357,
+        "macro_auroc_std": 0.0005,
+        "mi_auroc_mean": 0.7875,
+        "sttc_auroc_mean": 0.8803,
+        "per_seed": [
+          0.836,
+          0.836,
+          0.8351
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.8358,
+        "macro_auroc_std": 0.0006,
+        "mi_auroc_mean": 0.7884,
+        "sttc_auroc_mean": 0.8802,
+        "per_seed": [
+          0.8364,
+          0.8356,
+          0.8352
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8351,
+        "macro_auroc_std": 0.0017,
+        "mi_auroc_mean": 0.788,
+        "sttc_auroc_mean": 0.8796,
+        "per_seed": [
+          0.837,
+          0.8346,
+          0.8337
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.8324,
+        "macro_auroc_std": 0.0033,
+        "mi_auroc_mean": 0.7834,
+        "sttc_auroc_mean": 0.8786,
+        "per_seed": [
+          0.8356,
+          0.8326,
+          0.829
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8249,
+        "macro_auroc_std": 0.0056,
+        "mi_auroc_mean": 0.7706,
+        "sttc_auroc_mean": 0.8749,
+        "per_seed": [
+          0.8279,
+          0.8284,
+          0.8184
+        ]
+      }
+    },
+    "powerline_50hz": {
+      "clean": {
+        "macro_auroc_mean": 0.8357,
+        "macro_auroc_std": 0.0005,
+        "mi_auroc_mean": 0.7875,
+        "sttc_auroc_mean": 0.8803,
+        "per_seed": [
+          0.836,
+          0.836,
+          0.8351
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.8355,
+        "macro_auroc_std": 0.001,
+        "mi_auroc_mean": 0.7876,
+        "sttc_auroc_mean": 0.8795,
+        "per_seed": [
+          0.8365,
+          0.8356,
+          0.8344
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8341,
+        "macro_auroc_std": 0.0037,
+        "mi_auroc_mean": 0.7853,
+        "sttc_auroc_mean": 0.8783,
+        "per_seed": [
+          0.8374,
+          0.8347,
+          0.8301
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.828,
+        "macro_auroc_std": 0.0115,
+        "mi_auroc_mean": 0.7744,
+        "sttc_auroc_mean": 0.8736,
+        "per_seed": [
+          0.8371,
+          0.8317,
+          0.815
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8174,
+        "macro_auroc_std": 0.0172,
+        "mi_auroc_mean": 0.7583,
+        "sttc_auroc_mean": 0.8663,
+        "per_seed": [
+          0.83,
+          0.8243,
+          0.7977
+        ]
+      }
+    },
+    "combined": {
+      "clean": {
+        "macro_auroc_mean": 0.8357,
+        "macro_auroc_std": 0.0005,
+        "mi_auroc_mean": 0.7875,
+        "sttc_auroc_mean": 0.8803,
+        "per_seed": [
+          0.836,
+          0.836,
+          0.8351
+        ]
+      },
+      "20dB": {
+        "macro_auroc_mean": 0.8362,
+        "macro_auroc_std": 0.0008,
+        "mi_auroc_mean": 0.7889,
+        "sttc_auroc_mean": 0.8805,
+        "per_seed": [
+          0.8367,
+          0.8365,
+          0.8353
+        ]
+      },
+      "15dB": {
+        "macro_auroc_mean": 0.8364,
+        "macro_auroc_std": 0.0015,
+        "mi_auroc_mean": 0.7896,
+        "sttc_auroc_mean": 0.8806,
+        "per_seed": [
+          0.8378,
+          0.8365,
+          0.8349
+        ]
+      },
+      "10dB": {
+        "macro_auroc_mean": 0.8352,
+        "macro_auroc_std": 0.0028,
+        "mi_auroc_mean": 0.788,
+        "sttc_auroc_mean": 0.8803,
+        "per_seed": [
+          0.838,
+          0.8354,
+          0.8323
+        ]
+      },
+      "5dB": {
+        "macro_auroc_mean": 0.8291,
+        "macro_auroc_std": 0.0055,
+        "mi_auroc_mean": 0.7772,
+        "sttc_auroc_mean": 0.8774,
+        "per_seed": [
+          0.8329,
+          0.8315,
+          0.8228
+        ]
+      }
+    }
+  }
+}
