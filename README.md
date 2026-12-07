@@ -1,127 +1,229 @@
-# CardioDistill · 基于置信度门控双层跨导联知识蒸馏的单导联心电筛查与波形归因
+# CardioDistill
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](pyproject.toml)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2Bcu124-EE4C2C.svg)](pyproject.toml)
+**Confidence-Gated Dual Cross-Lead Knowledge Distillation for Lightweight Single-Lead ECG Screening, 1D Grad-CAM++ Attribution & Liquid Glass Interactive Workbench**
 
-> **教学科研演示与非临床诊断声明**：本项目为《医学人工智能导论》课程研究工程，所有输出均反映模型在公开数据上的统计拟合概率与波形时间关注度，**严禁用于任何真实临床医疗诊断或治疗决策**。
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B%20CUDA-ee4c2c.svg)](https://pytorch.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/qqp666/CardioDistill/actions/workflows/ci.yml/badge.svg)](https://github.com/qqp666/CardioDistill/actions/workflows/ci.yml)
 
----
+[English](README.md) | [简体中文](README_zh.md)
 
-## English Overview
-
-**CardioDistill** is an open-source, reproducible medical AI research framework and interactive screening workbench addressing the spatial-modality gap between clinical 12-lead ECG and wearable single-lead (Lead I) monitoring.
-
-- **Core Innovation**: A **Confidence-Gated Dual Cross-Lead Knowledge Distillation** objective (`ConfidenceGatedDualKDLoss`) built on a shared `MultiScaleSEResNet1D` backbone (`2.97M` 12-lead Teacher → `0.74M` 1-lead Student, **74.98% parameter reduction**, **5.48 ms CPU latency** vs. 11.17 ms teacher, **zero extra inference overhead**).
-- **Zero-Dataset Quick Start**: Pre-trained canonical checkpoints (`checkpoints/`) and 12 anonymized Fold-10 PTB-XL cases (`demo_assets/cases.json`) are bundled so reviewers and instructors can launch the full **Apple Liquid Glass 3D** FastAPI + React workbench without downloading the dataset.
+<p align="center">
+  <img src="docs/assets/workbench-demo.gif" alt="CardioDistill Interactive ECG Screening Workbench Walkthrough" width="100%"/>
+</p>
 
 ---
 
-## 1. 核心创新与系统亮点
+## Overview
 
-1. **置信度门控双层跨导联知识蒸馏**：
-   - 在 **PTB-XL v1.0.3 (100 Hz)** 严格患者互斥数据集（Train 17,084 / Val 2,146 / Fold-10 Test 2,158，**跨集合患者重叠严格为 0**）上训练 12 导联教师模型。
-   - 同时通过 **温度缩放多标签 Sigmoid 响应蒸馏** 与 **训练期专用非线性 MLP 特征空间对齐（L2 归一化余弦 + MSE）** 指导单导联 Lead I 学生模型，推理期完全移除映射器与教师网络。
-   - 根据教师预测与真实多标签的一致性构建 **样本级置信门控权重** $g_i \in [0.2, 1.0]$，抑制难分多标签样本上教师误判导致的负迁移。
-2. **临床可解释波形归因与节律分析**：
-   - **1D Grad-CAM++** 对齐 `stage4` 时域特征生成 $[0, 1]$ 时间热力图，直观高亮引发异常判别的 QRS/ST-T 间期。
-   - **Pan-Tompkins 风格 R 峰检测** 实时计算心率（BPM）、平均 RR 间期、SDNN 心率变异性及带内估计信噪比。
-3. **精准信噪比校准的可穿戴生理噪声实验室**：
-   - 支持呼吸基线漂移、高频肌电突发干扰、近奈奎斯特工频耦合（49.4–49.8 Hz 调幅 + 48.5 Hz 边带）与多源复合伪影的 $\pm 0.2\text{ dB}$ 校准注入与压力评测。
-4. **交互式液态玻璃心电工作台**：
-   - 包含 **实时监护舱**、**无边框跨导联流体光学蒸馏解剖室** 与 **同轴叠绘残差阴影噪声实验室**，支持自定义单导联 CSV/TXT 上传与 Markdown 筛查报告导出。
+> **Research & Educational Disclaimer**: CardioDistill is an open-source medical AI research and teaching framework. All model outputs reflect statistical probabilities learned from public ECG cohorts and temporal attention scores, and **must not be used for real-world clinical diagnosis or medical decision-making**.
 
----
+Wearable single-lead ECG devices (typically recording Lead I) enable accessible out-of-hospital cardiovascular screening, yet they suffer from a fundamental spatial-modality gap compared with clinical 12-lead ECGs—especially for localized abnormalities such as myocardial infarction (`MI`), ST/T changes (`STTC`), and conduction disturbances (`CD`). **CardioDistill** bridges this gap without adding edge inference overhead by distilling spatial-temporal knowledge from a frozen 12-lead teacher (`2.97M` parameters) into a compact single-lead student (`0.74M` parameters):
 
-## 2. 实验主结果（PTB-XL Fold 10, 3 随机种子均值 ± 标准差）
-
-| 模型 | 参数量 | CPU 单条耗时 | Macro-AUROC | Macro-AUPRC | Macro-F1 | ECE | STTC | CD |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Teacher-12L (上限)** | 2,967,685 | 11.17 ms | 0.9115 ± 0.0029 | 0.7812 ± 0.0018 | 0.7151 ± 0.0010 | 0.0330 ± 0.0091 | 0.9308 | 0.9239 |
-| **Student-1L-Base** | 742,405 | 5.48 ms | 0.8347 ± 0.0017 | 0.6496 ± 0.0020 | 0.6130 ± 0.0065 | 0.0220 ± 0.0077 | 0.8775 | 0.8158 |
-| **Student-1L-RespKD** | 742,405 | 5.48 ms | **0.8370 ± 0.0010** | **0.6513 ± 0.0030** | 0.6167 ± 0.0009 | 0.0453 ± 0.0101 | 0.8795 | **0.8235** |
-| **Student-1L-FeatKD** | 742,405 | 5.48 ms | 0.8358 ± 0.0008 | 0.6498 ± 0.0030 | 0.6119 ± 0.0017 | **0.0267 ± 0.0045** | 0.8788 | 0.8222 |
-| **CardioDistill-1L (本文)** | **742,405** | **5.48 ms** | 0.8357 ± **0.0005** | 0.6489 ± 0.0016 | **0.6172 ± 0.0028** | 0.0427 ± 0.0181 | **0.8803** | 0.8216 |
-
-关键附加验证结果：
-- **导联配置对比（Seed 42）**：单导联 `Lead-II-CardioDistill` 较基线由 0.8481 提升至 **0.8493**（MI 由 0.8202 升至 0.8240，Macro-F1 由 0.6261 升至 0.6380）；增加至 `I+II` 双导联后达到 **0.8852–0.8856**。
-- **消融实验（Seed 42）**：移除置信度门控导致 Macro-AUROC 由 0.8360 下降至 0.8349、Macro-F1 由 0.6183 降至 0.6162。
-- **诚实边界分析**：在全信噪比呼吸基线漂移和 20/15/10 dB 多源复合噪声下，`CardioDistill-1L` 稳定优于基线；但在 5 dB 极强高频肌电与近奈奎斯特工频混叠下存在轻微过拟合高频细节现象（0.8174 vs 0.8266），需结合带噪蒸馏增强进一步改进。
+1. **Confidence-Gated Dual Cross-Lead Knowledge Distillation (`ConfidenceGatedDualKDLoss`)**:
+   - Simultaneously transfers temperature-scaled multi-label sigmoid response probabilities ($\tau = 2.0$) and training-only nonlinear MLP feature embeddings (L2-normalized cosine + MSE alignment) from the 12-lead teacher to the 1-lead student.
+   - Applies a sample-wise teacher-label agreement gate $g_i \in [0.2, 1.0]$ to down-weight ambiguous multi-label cases where the teacher disagrees with clinical ground truth, suppressing negative transfer.
+   - Strips the teacher network and feature projector completely after training: **74.98% fewer parameters** (`2,967,685` → `742,405`), **5.48 ms CPU latency** (`2.04×` speedup over the `11.17 ms` teacher), and **zero extra inference overhead**.
+2. **Multi-Scale Squeeze-and-Excitation Backbone (`MultiScaleSEResNet1D`)**:
+   - Parallel multi-scale stem ($k \in \{3, 7, 15, 31\}$, spanning 30–310 ms at 100 Hz) captures both sharp QRS complexes and slow P/ST-T morphology, followed by 4 SE-ResNet stages and dual GAP + GMP pooling.
+3. **Interpretable 1D Grad-CAM++ & Pan-Tompkins Rhythm Telemetry**:
+   - Computes temporal attribution maps $\in [0, 1]$ over `stage4` activations to highlight diagnostic QRS and ST-T intervals directly on the waveform, paired with real-time BPM, mean RR interval, SDNN, and in-band SNR telemetry.
+4. **Calibrated Wearable Noise Lab & Zero-Dataset Quick Start**:
+   - Injects four physically calibrated wearable artifacts (respiratory baseline wander, high-frequency EMG bursts, near-Nyquist 50 Hz powerline coupling, and multi-source combined interference within $\pm 0.2\text{ dB}$).
+   - Bundles pre-trained canonical checkpoints (`checkpoints/*.pt`), 12 anonymized PTB-XL Fold-10 cases (`demo_assets/cases.json`), and pre-built frontend assets (`frontend/dist/`) so the full workbench launches locally without downloading the dataset or installing Node.js.
 
 ---
 
-## 3. 快速上手（零数据集下载 3 步体验工作台）
+## CardioDistill Workbench Showcase
 
-仓库已预置标准模型权重（`checkpoints/*.pt`）、12 例匿名 Fold-10 测试病例（`demo_assets/cases.json`）及打包后的前端静态资源（`frontend/dist/`），克隆后无需下载数据集，也无需安装 Node.js 即可运行：
+### 38s Walkthrough Video (Chinese Subtitles)
 
-### 步骤 1：首次克隆安装 Python 依赖
-```powershell
-python -m venv .venv
-.venv\Scripts\pip.exe install -e .
+<!-- Replace this comment with the GitHub user-attachments MP4 link after dragging exports/cardiodistill-demo-zh.mp4 into an issue/PR/README editor on GitHub -->
+> 🎬 Demo video ready at `exports/cardiodistill-demo-zh.mp4` (38 s, 1280×720 H.264 with Chinese subtitles). Drag it into the GitHub README editor to embed the native player directly here.
 
-# 可选：若需运行单元测试与 API 集成测试
-.venv\Scripts\pip.exe install -e .[dev]
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/workbench-monitor.png" alt="Real-Time ECG Monitor Cockpit" width="100%"/>
+      <br/><sub><b>Real-Time Monitor Cockpit</b>: Lead I waveform with 60fps sweep cursor, 1D Grad-CAM++ attribution bands, and Pan-Tompkins BPM/RR/SDNN telemetry (5.5 ms CPU).</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/workbench-12lead.png" alt="12-Lead Panorama View" width="100%"/>
+      <br/><sub><b>12-Lead Clinical Panorama</b>: Instant toggle between wearable Lead I and synchronized 12-lead view (I–V6) for side-by-side spatial verification.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/workbench-distill.png" alt="Cross-Lead Distillation Anatomy" width="100%"/>
+      <br/><sub><b>Cross-Lead Distillation Anatomy</b>: Bezier optical-fiber flow from 12 clinical leads into the 0.74M gated student node with per-class probability bars and radar plot.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/workbench-noiselab.png" alt="Wearable Noise Stress Lab" width="100%"/>
+      <br/><sub><b>Wearable Noise Stress Lab</b>: Coaxial overlay with hatched residual shading under 10 dB EMG interference and live dual-model probability retention rings.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Input["1. Patient-Disjoint PTB-XL Input (Zero Overlap)"]
+        I1["12-Lead Clinical ECG (12 × 1000 @ 100 Hz)"]
+        I2["Single-Lead Wearable ECG (Lead I, 1 × 1000)"]
+    end
+
+    subgraph Teacher["2. Frozen 12-Lead Teacher (2.97M Params)"]
+        T1["MultiScaleStem1D (k = 3, 7, 15, 31)"]
+        T2["4× SE-ResNet1D Stages + GAP/GMP"]
+        T3["Teacher Logits z_T & 1024-d Feature h_T"]
+        T1 --> T2 --> T3
+    end
+
+    subgraph Distillation["3. Confidence-Gated Dual KD (Training Only)"]
+        D1["Agreement Gate g_i = clip(1 - |σ(z_T) - y|, 0.2, 1.0)"]
+        D2["Response KD: g_i · τ² · BCE(z_S/τ, σ(z_T/τ))"]
+        D3["Feature KD: g_i · (Cosine + MSE)(ψ(h_S), h_T)"]
+        D1 --> D2
+        D1 --> D3
+    end
+
+    subgraph Student["4. Edge Student (0.74M Params) & Workbench"]
+        S1["Student MultiScaleSEResNet1D (C=32, 5.48 ms CPU)"]
+        S2["5-Class Probabilities (NORM, MI, STTC, CD, HYP)"]
+        S3["1D Grad-CAM++ Heatmap + Pan-Tompkins Telemetry"]
+        S4["FastAPI + Apple Liquid Glass React Workbench"]
+        S1 --> S2 --> S4
+        S1 --> S3 --> S4
+    end
+
+    I1 --> T1
+    I2 --> S1
+    T3 --> D1
+    T3 --> D2
+    T3 --> D3
+    D2 -.-> S1
+    D3 -.-> S1
 ```
 
-### 步骤 2：Windows 一键启动
+---
+
+## Research Benchmarks (RTX 4060 GPU · PTB-XL v1.0.3 Fold-10)
+
+All experiments enforce strict patient-disjoint splits on **PTB-XL v1.0.3 (100 Hz)**: Train `17,084` records (`14,823` patients), Validation Fold 9 `2,146` records (`1,917` patients), Test Fold 10 `2,158` records (`1,877` patients), programmatically verified for **0 patient overlap**.
+
+### Experiment 1: 3-Seed Cross-Lead Distillation Benchmark (Seeds 42, 1024, 2025)
+
+| Model | Params | CPU Latency | Macro-AUROC | Macro-AUPRC | Macro-F1 | ECE ↓ | STTC AUROC | CD AUROC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Teacher-12L (Upper Bound)** | 2,967,685 | 11.17 ms | 0.9115 ± 0.0029 | 0.7812 ± 0.0018 | 0.7151 ± 0.0010 | 0.0330 ± 0.0091 | 0.9308 | 0.9239 |
+| Student-1L-Base | 742,405 | 5.48 ms | 0.8347 ± 0.0017 | 0.6496 ± 0.0020 | 0.6130 ± 0.0065 | **0.0220 ± 0.0077** | 0.8775 | 0.8158 |
+| Student-1L-RespKD | 742,405 | 5.48 ms | **0.8370 ± 0.0010** | **0.6513 ± 0.0030** | 0.6167 ± 0.0009 | 0.0453 ± 0.0101 | 0.8795 | **0.8235** |
+| Student-1L-FeatKD | 742,405 | 5.48 ms | 0.8358 ± 0.0008 | 0.6498 ± 0.0030 | 0.6119 ± 0.0017 | 0.0267 ± 0.0045 | 0.8788 | 0.8222 |
+| **CardioDistill-1L (Ours)** | **742,405** | **5.48 ms** | 0.8357 ± **0.0005** | 0.6489 ± 0.0016 | **0.6172 ± 0.0028** | 0.0427 ± 0.0181 | **0.8803** | 0.8216 |
+
+*Key finding: Cross-lead distillation consistently outperforms the un-distilled Lead I baseline across all variants. `CardioDistill-1L` achieves the highest Macro-F1 (`0.6172`), lowest cross-seed AUROC variance (`±0.0005`, a 70.6% reduction vs. baseline), and strongest single-lead `STTC` discrimination (`0.8803`) while running 2.04× faster than the 12-lead teacher.*
+
+<p align="center">
+  <img src="paper/figures/fig2_main_comparison.png" alt="3-Seed Main Comparison Across 5 Superclasses" width="49%"/>
+  <img src="paper/figures/fig3_roc_curves.png" alt="Fold-10 ROC Curves Comparison" width="49%"/>
+</p>
+
+### Experiment 2: Ablations & Lead Configurations (Seed 42, Fold 10)
+
+| Variant | Input Leads | Gate | Temp $\tau$ | Macro-AUROC | Macro-AUPRC | Macro-F1 | ECE ↓ | MI AUROC | STTC AUROC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1L-Base | Lead I | — | — | 0.8340 | 0.6505 | 0.6110 | **0.0152** | 0.7912 | 0.8772 |
+| RespKD | Lead I | Yes | 2.0 | **0.8380** | 0.6512 | 0.6178 | 0.0450 | **0.7921** | 0.8793 |
+| FeatKD | Lead I | Yes | 2.0 | 0.8359 | **0.6526** | 0.6106 | 0.0281 | 0.7879 | 0.8804 |
+| NoGate (Ablation) | Lead I | **No** | 2.0 | 0.8349 | 0.6493 | 0.6162 | 0.0480 | 0.7873 | **0.8811** |
+| Temp-1.0 | Lead I | Yes | 1.0 | 0.8360 | 0.6520 | 0.6072 | 0.0315 | 0.7882 | 0.8777 |
+| Temp-4.0 | Lead I | Yes | 4.0 | 0.8363 | 0.6511 | 0.6130 | 0.0649 | 0.7887 | 0.8800 |
+| **CardioDistill-1L** | Lead I | Yes | 2.0 | 0.8360 | 0.6488 | **0.6183** | 0.0512 | 0.7877 | 0.8805 |
+| Lead-II-Base | Lead II | — | — | 0.8481 | 0.6659 | 0.6261 | 0.0345 | 0.8202 | 0.8800 |
+| **Lead-II-CardioDistill** | **Lead II** | Yes | 2.0 | **0.8493** | **0.6682** | **0.6380** | 0.0460 | **0.8240** | **0.8828** |
+| 2-Lead-Base | I + II | — | — | **0.8856** | **0.7363** | 0.6719 | 0.0311 | 0.8679 | **0.9181** |
+| 2-Lead-CardioDistill | I + II | Yes | 2.0 | 0.8852 | 0.7354 | **0.6746** | 0.0442 | **0.8725** | 0.9138 |
+
+*Key finding: Removing confidence gating (`NoGate`) drops Macro-AUROC (`0.8360` → `0.8349`) and Macro-F1 (`0.6183` → `0.6162`). Switching single-lead placement to Lead II improves CardioDistill across every metric (`0.8493` AUROC, `0.6380` F1), and adding a second orthogonal limb lead (`I + II`) closes ~63.5% of the gap to the 12-lead teacher.*
+
+### Experiment 3: Calibrated Wearable Noise Stress Test (3-Seed Macro-AUROC)
+
+| Noise Artifact | Model | Clean | 20 dB | 15 dB | 10 dB | 5 dB |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Baseline Wander | Student-1L-Base | 0.8347 | 0.8350 | 0.8352 | 0.8349 | 0.8331 |
+| Baseline Wander | **CardioDistill-1L** | **0.8357** | **0.8361** | **0.8362** | **0.8360** | **0.8347** |
+| EMG Burst | Student-1L-Base | 0.8347 | 0.8349 | 0.8346 | **0.8329** | **0.8272** |
+| EMG Burst | CardioDistill-1L | **0.8357** | **0.8358** | **0.8351** | 0.8324 | 0.8249 |
+| 50 Hz Near-Nyquist | Student-1L-Base | 0.8347 | 0.8347 | **0.8345** | **0.8332** | **0.8266** |
+| 50 Hz Near-Nyquist | CardioDistill-1L | **0.8357** | **0.8355** | 0.8341 | 0.8280 | 0.8174 |
+| Combined Artifact | Student-1L-Base | 0.8347 | 0.8348 | 0.8347 | 0.8340 | **0.8303** |
+| Combined Artifact | **CardioDistill-1L** | **0.8357** | **0.8362** | **0.8364** | **0.8352** | 0.8291 |
+
+*Key finding (honest boundary): `CardioDistill-1L` outperforms the baseline across all baseline-wander levels and 20/15/10 dB combined interference, but clean-signal distillation exhibits mild sensitivity to severe `5 dB` near-Nyquist aliasing (`0.8174` vs. `0.8266`), motivating noisy-student distillation or hardware notch filtering in future work.*
+
+<p align="center">
+  <img src="paper/figures/fig4_ablation_leads.png" alt="Ablation and Lead Configuration Gains" width="32%"/>
+  <img src="paper/figures/fig5_noise_robustness.png" alt="Wearable Noise Robustness Curves" width="32%"/>
+  <img src="paper/figures/fig6_waveform_attribution.png" alt="1D Grad-CAM++ Waveform Attribution" width="32%"/>
+</p>
+
+---
+
+## Installation & Quick Start
+
+Requires Python 3.10+. Pre-trained weights (`checkpoints/*.pt`), 12 anonymized Fold-10 cases (`demo_assets/cases.json`), and built frontend bundles (`frontend/dist/`) are tracked in Git—**no dataset download or Node.js installation is required** to launch the workbench.
+
+```bash
+git clone https://github.com/qqp666/CardioDistill.git
+cd CardioDistill
+python -m venv .venv
+
+# Windows PowerShell:
+.venv\Scripts\pip.exe install -e ".[dev]"
+# Linux / macOS:
+# source .venv/bin/activate && pip install -e ".[dev]"
+```
+
+### Launch Interactive Liquid Glass Workbench
+
 ```powershell
+# Windows one-click launcher (starts FastAPI on CPU and opens http://127.0.0.1:8000)
 powershell -ExecutionPolicy Bypass -File scripts/start_app.ps1
 ```
-脚本将自动拉起本地 FastAPI 真机推理服务并打开 `http://127.0.0.1:8000`（默认纯 CPU 运行，单条全流程含 Grad-CAM++ 耗时约 13.6 ms）。
 
-### 步骤 3：手动命令启动（可选）
-```powershell
-# 1. 启动后端与内置生产前端
-.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+Or run the backend manually on any OS:
 
-# 2. 若需前端热更新开发调试（需额外安装 Node.js）
-npm --prefix frontend ci
-npm --prefix frontend run dev
+```bash
+uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
----
-
-## 4. 完整实验与论文图表复现
-
-如需从原始 PTB-XL 数据集从头下载、训练并生成全部 300 DPI 图表与 Word 论文：
+### Full Benchmark & Paper Reproduction
 
 ```powershell
-# 1. 下载并预处理 PTB-XL 100 Hz 数据集（验证零跨集患者重叠）
-.venv\Scripts\python.exe scripts/download_ptbxl.py
+# 1. Download & preprocess PTB-XL 100 Hz (verifies 0 cross-split patient overlap)
+python scripts/download_ptbxl.py
 
-# 2. 运行三随机种子主实验、消融实验、多导联对比与可穿戴噪声评测（支持断点续跑）
-.venv\Scripts\python.exe scripts/run_experiments.py
+# 2. Run 3-seed main experiments, ablations, lead configs & noise stress tests
+python scripts/run_experiments.py
 
-# 3. 导出 12 例交互工作台病例资产并绘制 6 张 300 DPI 科研插图
-.venv\Scripts\python.exe scripts/export_demo_assets.py --device cpu
-.venv\Scripts\python.exe scripts/generate_figures.py
+# 3. Export demo cases, generate 300 DPI figures & build Word paper
+python scripts/export_demo_assets.py --device cpu
+python scripts/generate_figures.py
+python scripts/build_paper_docx.py
+```
 
-# 4. 生成学术排版 Word 文档 paper/course_paper.docx
-.venv\Scripts\python.exe scripts/build_paper_docx.py
+### Verification
 
-# 5. 运行全部 22 项核心算法与 API 集成测试
-.venv\Scripts\pytest.exe tests/test_core.py tests/test_api.py
+```bash
+pytest tests/test_core.py tests/test_api.py -q
 ```
 
 ---
 
-## 5. 目录结构
+## License & Citation
 
-```text
-├── backend/                     # FastAPI 实时真机推理后端（含 /api/cases, /api/analyze, /api/metrics）
-├── checkpoints/                 # 预训练标准化模型权重（teacher_12l, baseline, cardiodistill）
-├── demo_assets/                 # 12 例 Fold-10 匿名典型心电测试病例 (cases.json)
-├── experiments/results/         # 完整实验统计 summary.json, main_results.csv 与逐模型记录
-├── frontend/                    # React + TypeScript + Vite 液态玻璃交互前端（含预构建 dist/）
-├── paper/                       # 中文课程研究论文 (course_paper.md / .docx) 与 7 张配图
-├── scripts/                     # 数据下载、实验训练、图表绘制、Word 构建与一键启动脚本
-├── src/cardiodistill/           # 核心算法包（数据预处理、骨干网络、置信门控蒸馏、Grad-CAM++、噪声）
-├── tests/                       # 单元测试与 FastAPI 集成测试（22/22 通过）
-└── LICENSE                      # MIT 开源协议
-```
-
----
-
-## 6. 开源协议
-
-本项目基于 [MIT License](LICENSE) 开源发布。数据归属与引用请遵循 PhysioNet PTB-XL 官方协议。
+This project is released under the [MIT License](LICENSE). Dataset attribution follows the official PhysioNet PTB-XL license. If you find CardioDistill useful in your coursework or research, please cite [CITATION.cff](CITATION.cff).

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "CardioDistill: Confidence-Gated Dual Cross-Lead Knowledge Distillation for Lightweight Single-Lead ECG Screening and Waveform Attribution"
+message: "If you use CardioDistill in your research or coursework, please cite this repository."
+type: software
+authors:
+  - family-names: Qiu
+    given-names: Qingpeng
+repository-code: "https://github.com/qqp666/CardioDistill"
+url: "https://github.com/qqp666/CardioDistill"
+license: MIT
+keywords:
+  - electrocardiogram
+  - knowledge-distillation
+  - single-lead-ecg
+  - grad-cam
+  - medical-ai
+  - ptb-xl
+version: 0.1.0
+date-released: 2026-12-07
