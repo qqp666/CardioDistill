@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="CardioDistill Animated Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1222"/>
+      <stop offset="52%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0d1729"/>
+    </linearGradient>
+    <radialGradient id="orbRed" cx="20%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#ff2d55" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ff2d55" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbBlue" cx="84%" cy="18%" r="50%">
+      <stop offset="0%" stop-color="#0071e3" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0071e3" stop-opacity="0.25"/>
+      <stop offset="55%" stop-color="#ff2d55" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#ff9f0a" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ff2d55" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .title { font: 700 48px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #ffffff; letter-spacing: -0.8px; }
+    .kicker { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5ac8fa; letter-spacing: 2.2px; }
+    .sub-cn { font: 500 19px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #e2e8f0; }
+    .sub-en { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; }
+    .kpi-val { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #ffffff; }
+    .kpi-lbl { font: 500 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #cbd5e1; }
+    .ecg-sweep {
+      stroke-dasharray: 1450;
+      stroke-dashoffset: 1450;
+      animation: sweepEcg 4.2s ease-in-out infinite;
+    }
+    .pulse-ring {
+      transform-origin: 86px 76px;
+      animation: beatPulse 1.5s ease-out infinite;
+    }
+    .shimmer-bar {
+      animation: shimmerMove 5.5s ease-in-out infinite;
+    }
+    @keyframes sweepEcg {
+      0% { stroke-dashoffset: 1450; opacity: 0.45; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      85% { stroke-dashoffset: 0; opacity: 0.92; }
+      100% { stroke-dashoffset: -1450; opacity: 0.35; }
+    }
+    @keyframes beatPulse {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes shimmerMove {
+      0% { transform: translateX(-320px); opacity: 0; }
+      45% { opacity: 0.22; }
+      100% { transform: translateX(1320px); opacity: 0; }
+    }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="0" y="0" width="1200" height="310" rx="22" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1200" height="310" rx="22" fill="url(#gridPattern)"/>
+  <rect x="0" y="0" width="1200" height="310" rx="22" fill="url(#orbRed)"/>
+  <rect x="0" y="0" width="1200" height="310" rx="22" fill="url(#orbBlue)"/>
+  <rect x="1" y="1" width="1198" height="308" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+
+  <!-- Subtle diagonal glass shimmer -->
+  <g class="shimmer-bar">
+    <polygon points="0,0 140,0 60,310 -80,310" fill="#ffffff" fill-opacity="0.06"/>
+  </g>
+
+  <!-- Ghost baseline ECG trace -->
+  <path d="M 40 162 L 150 162 Q 170 145 190 162 L 220 162 L 232 175 L 248 82 L 264 196 L 278 162 Q 312 132 346 162 L 450 162 Q 470 145 490 162 L 520 162 L 532 175 L 548 82 L 564 196 L 578 162 Q 612 132 646 162 L 750 162 Q 770 145 790 162 L 820 162 L 832 175 L 848 82 L 864 196 L 878 162 Q 912 132 946 162 L 1050 162 Q 1070 145 1090 162 L 1120 162 L 1132 175 L 1148 92 L 1164 188 L 1178 162"
+        fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Live glowing ECG Lead I Sweep -->
+  <path class="ecg-sweep" filter="url(#glow)"
+        d="M 40 162 L 150 162 Q 170 145 190 162 L 220 162 L 232 175 L 248 82 L 264 196 L 278 162 Q 312 132 346 162 L 450 162 Q 470 145 490 162 L 520 162 L 532 175 L 548 82 L 564 196 L 578 162 Q 612 132 646 162 L 750 162 Q 770 145 790 162 L 820 162 L 832 175 L 848 82 L 864 196 L 878 162 Q 912 132 946 162 L 1050 162 Q 1070 145 1090 162 L 1120 162 L 1132 175 L 1148 92 L 1164 188 L 1178 162"
+        fill="none" stroke="url(#ecgGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Beating glass heart badge -->
+  <circle class="pulse-ring" cx="86" cy="76" r="28" fill="none" stroke="#ff2d55" stroke-width="2"/>
+  <rect x="54" y="44" width="64" height="64" rx="18" fill="url(#glassCard)" stroke="#ffffff" stroke-opacity="0.28"/>
+  <path d="M86 92 L72 78.5 C66.5 73 66.5 64 72.5 59 C77.5 55 83.5 57.5 86 62 C88.5 57.5 94.5 55 99.5 59 C105.5 64 105.5 73 100 78.5 Z"
+        fill="#ff2d55" filter="url(#glow)"/>
+
+  <!-- Typography -->
+  <text x="138" y="61" class="kicker">MEDICAL AI RESEARCH · ZERO-DATASET WORKBENCH · OFFLINE ONNX READY</text>
+  <text x="136" y="109" class="title">CardioDistill</text>
+  <text x="54" y="148" class="sub-cn">置信度门控双层跨导联知识蒸馏 · 1D Grad-CAM++ 归因 · Apple Watch 离线心电工作台</text>
+  <text x="54" y="175" class="sub-en">Confidence-Gated Dual Cross-Lead Knowledge Distillation for Wearable Single-Lead ECG Screening &amp; Attribution</text>
+
+  <!-- 4 Bottom Frosted KPI Chips -->
+  <g transform="translate(54, 204)">
+    <rect x="0" y="0" width="256" height="74" rx="15" fill="url(#glassCard)" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="18" y="34" class="kpi-val" fill="#60a5fa">2.97M → 0.74M</text>
+    <text x="18" y="57" class="kpi-lbl">参数压缩 74.98% · 零推理额外开销</text>
+
+    <rect x="278" y="0" width="256" height="74" rx="15" fill="url(#glassCard)" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="296" y="34" class="kpi-val" fill="#fb7185">5.48 ms CPU</text>
+    <text x="296" y="57" class="kpi-lbl">较 12 导联教师 2.04× 推理加速</text>
+
+    <rect x="556" y="0" width="256" height="74" rx="15" fill="url(#glassCard)" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="574" y="34" class="kpi-val" fill="#34d399">17.2 ms WASM</text>
+    <text x="574" y="57" class="kpi-lbl">纯浏览器离线 ONNX · 512 Hz 手表导入</text>
+
+    <rect x="834" y="0" width="258" height="74" rx="15" fill="url(#glassCard)" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="852" y="34" class="kpi-val" fill="#fbbf24">25 / 25 Passed</text>
+    <text x="852" y="57" class="kpi-lbl">PTB-XL 0 患者重叠 · 三随机种子实测</text>
+  </g>
+</svg>
