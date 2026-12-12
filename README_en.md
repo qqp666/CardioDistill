@@ -49,12 +49,10 @@ Single-lead wearable ECGs (typically Lead I) face a structural spatial-modality 
 
 ## 🎬 Narrated & Edited Explainer Video (02:21)
 
+https://github.com/user-attachments/assets/489af7bd-2c0f-47af-a403-2caf3b5d0bf5
+
 <p align="center">
-  <a href="docs/assets/cardiodistill-explainer-zh.mp4" title="Watch the 8-chapter narrated explainer video">
-    <img src="docs/assets/video-poster.png" alt="CardioDistill Narrated Explainer Video Poster (02:21 720p MP4)" width="100%"/>
-  </a>
-  <br/>
-  <sub><b>▶ Click the poster above to view/download <a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a> (1280×720 · 24fps · 8.28 MB · Chinese voiceover, synced captions, ambient bed & animated callouts)</b></sub>
+  <sub><b>🎬 1280×720 · 24fps · 02:21 · Chinese neural voiceover, synced captions &amp; ambient soundtrack · Repo backup: <a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a></b></sub>
 </p>
 
 ### Chapter Timeline

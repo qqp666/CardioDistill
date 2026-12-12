@@ -49,15 +49,11 @@
 
 ## 🎬 配音讲解剪辑视频（02:21 全流程导览）
 
-<p align="center">
-  <a href="docs/assets/cardiodistill-explainer-zh.mp4" title="点击观看 CardioDistill 8 章节中文配音剪辑讲解视频">
-    <img src="docs/assets/video-poster.png" alt="CardioDistill 配音剪辑讲解视频封面（点击播放 02:21 720p MP4）" width="100%"/>
-  </a>
-  <br/>
-  <sub><b>▶ 点击上方视频封面直接查看或下载 <a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a>（1280×720 · 24fps · 8.28 MB · 中文神经网络配音 + 字幕 + 背景音效）</b></sub>
-</p>
+https://github.com/user-attachments/assets/489af7bd-2c0f-47af-a403-2caf3b5d0bf5
 
-> 💡 **GitHub 页面内嵌播放提示**：高码率存档版同步保存在 [`exports/cardiodistill-demo-zh.mp4`](exports/cardiodistill-demo-zh.mp4)。在 GitHub 网页端编辑 README 时，将其直接拖入编辑器即可自动生成原生内嵌播放器。
+<p align="center">
+  <sub><b>🎬 1280×720 · 24fps · 02:21 · 中文神经网络配音 + 动态字幕 + 背景音效 · 仓库离线备份：<a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a></b></sub>
+</p>
 
 ### 视频 8 章节剪辑时间轴
 
