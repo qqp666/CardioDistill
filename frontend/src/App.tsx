@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { analyzeCase, fetchCases } from "./api";
+import { analyzeCase, fetchCases, probeBackendHealth } from "./api";
 import { DistillView } from "./components/DistillView";
+import { ImportModal, type ImportedEcgPayload } from "./components/ImportModal";
 import { MonitorView } from "./components/MonitorView";
 import { NoiseLabView } from "./components/NoiseLabView";
 import {
   CASE_THEME,
   CLASS_META,
+  type AnalyzeRequestPayload,
   type AnalyzeResponse,
   type CaseSummary,
+  type EngineMode,
   type NoiseType,
   type SuperclassCode,
   type WorkspaceTab,
@@ -16,9 +19,11 @@ import {
 const SNR_STEPS: (number | null)[] = [null, 20, 15, 10, 5];
 
 export default function App() {
+  const [engineMode, setEngineMode] = useState<EngineMode | null>(null);
+  const [backendAvailable, setBackendAvailable] = useState<boolean>(false);
   const [cases, setCases] = useState<CaseSummary[]>([]);
   const [activeCaseId, setActiveCaseId] = useState<string>("CASE-03");
-  const [customSignal, setCustomSignal] = useState<{ samples: number[]; label: string } | null>(null);
+  const [customSignal, setCustomSignal] = useState<ImportedEcgPayload | null>(null);
   const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceTab>("monitor");
   const [noiseType, setNoiseType] = useState<NoiseType>("none");
   const [snrStepIdx, setSnrStepIdx] = useState<number>(0);
@@ -27,6 +32,10 @@ export default function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [playing, setPlaying] = useState<boolean>(true);
+  const [importOpen, setImportOpen] = useState<boolean>(false);
+  const [droppedFile, setDroppedFile] = useState<File | null>(null);
+  const [globalDragging, setGlobalDragging] = useState<boolean>(false);
+
   const [reducedMotion] = useState<boolean>(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
@@ -35,7 +44,6 @@ export default function App() {
   const flowPhaseRef = useRef<number>(0);
   const dockRef = useRef<HTMLElement | null>(null);
   const lensRef = useRef<HTMLDivElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Global 60fps master clock shared across canvases
   useEffect(() => {
@@ -55,29 +63,92 @@ export default function App() {
     return () => cancelAnimationFrame(rafId);
   }, [playing, reducedMotion]);
 
-  // Load curated Fold-10 case list once at startup
+  // Global drag-and-drop file import listener
   useEffect(() => {
+    let dragCounter = 0;
+    const onDragEnter = (e: DragEvent) => {
+      if (e.dataTransfer?.types?.includes("Files")) {
+        dragCounter++;
+        setGlobalDragging(true);
+      }
+    };
+    const onDragOver = (e: DragEvent) => {
+      if (e.dataTransfer?.types?.includes("Files")) {
+        e.preventDefault();
+      }
+    };
+    const onDragLeave = () => {
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) setGlobalDragging(false);
+    };
+    const onDrop = (e: DragEvent) => {
+      dragCounter = 0;
+      setGlobalDragging(false);
+      const file = e.dataTransfer?.files?.[0];
+      if (file) {
+        e.preventDefault();
+        setDroppedFile(file);
+        setImportOpen(true);
+      }
+    };
+    window.addEventListener("dragenter", onDragEnter);
+    window.addEventListener("dragover", onDragOver);
+    window.addEventListener("dragleave", onDragLeave);
+    window.addEventListener("drop", onDrop);
+    return () => {
+      window.removeEventListener("dragenter", onDragEnter);
+      window.removeEventListener("dragover", onDragOver);
+      window.removeEventListener("dragleave", onDragLeave);
+      window.removeEventListener("drop", onDrop);
+    };
+  }, []);
+
+  // Probe local FastAPI backend once; fall back transparently to pure-browser ONNX WASM
+  useEffect(() => {
+    let cancelled = false;
+    probeBackendHealth(1200).then((ok) => {
+      if (cancelled) return;
+      setBackendAvailable(ok);
+      setEngineMode(ok ? "backend" : "onnx");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Load curated Fold-10 case list once engine mode is ready
+  useEffect(() => {
+    if (!engineMode) return;
     const controller = new AbortController();
-    fetchCases(controller.signal)
+    fetchCases(engineMode, controller.signal)
       .then((res) => {
         setCases(res.cases);
         if (res.cases.length > 0 && !res.cases.some((c) => c.case_id === "CASE-03")) {
           setActiveCaseId(res.cases[0].case_id);
         }
       })
-      .catch((err) => {
-        if (err.name !== "AbortError") setErrorMsg(String(err.message || err));
+      .catch(async (err) => {
+        if (err.name === "AbortError") return;
+        if (engineMode === "backend") {
+          setBackendAvailable(false);
+          setEngineMode("onnx");
+        } else {
+          setErrorMsg(String(err.message || err));
+        }
       });
     return () => controller.abort();
-  }, []);
+  }, [engineMode]);
 
-  // Live PyTorch analysis whenever case, custom waveform, noise, SNR, or focus class changes
+  // Live PyTorch / Browser ONNX analysis whenever inputs or engine change
   useEffect(() => {
+    if (!engineMode) return;
     const controller = new AbortController();
     const snrDb = noiseType === "none" ? null : SNR_STEPS[snrStepIdx];
-    const req = customSignal
+    const req: AnalyzeRequestPayload = customSignal
       ? {
-          signal_1lead: customSignal.samples,
+          ...(customSignal.leads12
+            ? { signals_12lead: customSignal.leads12 }
+            : { signal_1lead: customSignal.samples1000 }),
           custom_label: customSignal.label,
           noise_type: noiseType,
           snr_db: snrDb,
@@ -91,20 +162,26 @@ export default function App() {
         };
 
     setLoading(true);
-    analyzeCase(req, controller.signal)
+    analyzeCase(req, engineMode, controller.signal)
       .then((data) => {
         setAnalysis(data);
         setErrorMsg(null);
       })
       .catch((err) => {
-        if (err.name !== "AbortError") setErrorMsg(String(err.message || err));
+        if (err.name === "AbortError") return;
+        if (engineMode === "backend") {
+          setBackendAvailable(false);
+          setEngineMode("onnx");
+        } else {
+          setErrorMsg(String(err.message || err));
+        }
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
 
     return () => controller.abort();
-  }, [activeCaseId, customSignal, noiseType, snrStepIdx, focusClass]);
+  }, [engineMode, activeCaseId, customSignal, noiseType, snrStepIdx, focusClass]);
 
   // Ambient backdrop theme follows pathology class
   useEffect(() => {
@@ -163,29 +240,31 @@ export default function App() {
     setSnrStepIdx(0);
   };
 
-  const handleUploadFile = async (ev: React.ChangeEvent<HTMLInputElement>) => {
-    const file = ev.target.files?.[0];
-    if (!file) return;
-    const rawText = await file.text();
-    const nums = rawText
-      .split(/[\s,;]+/)
-      .map(Number)
-      .filter(Number.isFinite);
-    if (nums.length < 200) {
-      setErrorMsg("请上传至少包含 200 个采样数值的 CSV 或 TXT 单导联心电文件。");
-      return;
+  const handleToggleEngine = () => {
+    if (engineMode === "onnx") {
+      if (backendAvailable) setEngineMode("backend");
+    } else {
+      setEngineMode("onnx");
     }
-    setCustomSignal({ samples: nums.slice(0, 5000), label: file.name.slice(0, 24) });
+  };
+
+  const handleApplyImport = (payload: ImportedEcgPayload) => {
+    setCustomSignal(payload);
     setFocusClass(null);
-    ev.target.value = "";
+    setImportOpen(false);
+    setDroppedFile(null);
   };
 
   const handleExportReport = () => {
     if (!analysis) return;
     const { baseline_1l: base, cardiodistill_1l: kd, teacher_12l: teacher } = analysis.probabilities;
+    const engineDesc =
+      engineMode === "onnx" ? "浏览器本地 ONNX WebAssembly 离线推理" : "本地 PyTorch FastAPI 后端推理";
     const md = [
       `# CardioDistill 单导联心电辅助筛查实验报告`,
       `- 病例标识：${analysis.case_meta.case_id} (${analysis.case_meta.primary_label_cn})`,
+      ...(customSignal?.metaSummary ? [`- 导入信号元信息：${customSignal.metaSummary}`] : []),
+      `- 推理引擎：${engineDesc}`,
       `- 生理节律：${analysis.signal_metrics.heart_rate_bpm} BPM | 平均 RR ${analysis.signal_metrics.rr_mean_ms} ms | SDNN ${analysis.signal_metrics.sdnn_ms} ms`,
       `- 噪声注入：${analysis.noise_type} (${analysis.snr_db !== null ? `${analysis.snr_db} dB` : "Clean"})`,
       `- 推理耗时：${analysis.latency_ms.student_kd_ms.toFixed(2)} ms (${analysis.latency_ms.device})`,
@@ -198,15 +277,37 @@ export default function App() {
       `> ${analysis.disclaimer}`,
     ].join("\n");
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = `${analysis.case_meta.case_id}_report.md`;
     a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+
+  const isOnnx = engineMode === "onnx";
+  const statusLabel = loading
+    ? isOnnx
+      ? "本地 ONNX 模型推理中..."
+      : "PyTorch 实时推理中..."
+    : isOnnx
+      ? "浏览器离线 ONNX · 数据保留本地 · 非临床诊断"
+      : "PTB-XL Fold-10 真机推理 · 教学科研演示，不作临床诊断";
 
   return (
     <>
       <div className="ambient-backdrop" />
+
+      {globalDragging && (
+        <div className="global-drop-overlay" aria-hidden="true">
+          <div className="global-drop-card glass-surface">
+            <div style={{ fontSize: 18, fontWeight: 600 }}>释放以导入心电文件</div>
+            <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 4 }}>
+              支持 Apple Watch 健康导出 CSV、12 导联 CSV 及单列波形数据
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="topbar-wrap">
         <header className="topbar">
@@ -266,8 +367,31 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
-            <input ref={fileInputRef} type="file" accept=".csv,.txt" hidden onChange={handleUploadFile} />
-            <button className="glass-btn" type="button" onClick={() => fileInputRef.current?.click()}>
+            <button
+              type="button"
+              className={`engine-pill${isOnnx ? " is-onnx" : " is-backend"}`}
+              onClick={handleToggleEngine}
+              disabled={isOnnx && !backendAvailable}
+              title={
+                isOnnx
+                  ? backendAvailable
+                    ? "点击切换回本地 PyTorch 后端"
+                    : "当前运行在纯浏览器离线 ONNX 模式，数据不离开本地"
+                  : "点击切换为浏览器离线 ONNX 推理模式"
+              }
+            >
+              <span className="engine-dot" />
+              <span>{isOnnx ? "离线 ONNX" : "PyTorch"}</span>
+            </button>
+
+            <button
+              className="glass-btn"
+              type="button"
+              onClick={() => {
+                setDroppedFile(null);
+                setImportOpen(true);
+              }}
+            >
               导入波形
             </button>
             <button className="glass-btn primary" type="button" onClick={handleExportReport} disabled={!analysis}>
@@ -306,7 +430,12 @@ export default function App() {
               );
             })}
             {customSignal && (
-              <button type="button" className="case-chip glass-trigger active">
+              <button
+                type="button"
+                className="case-chip glass-trigger active"
+                onClick={() => setImportOpen(true)}
+                title={customSignal.metaSummary}
+              >
                 <span className="glass-icon-3d case-mini-icon" style={{ "--icon-glow": "rgba(0, 113, 227, 0.36)" } as React.CSSProperties}>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0071e3" strokeWidth="2.5" strokeLinecap="round">
                     <polyline points="2 12 7 12 10 5 14 19 17 12 22 12" />
@@ -316,9 +445,7 @@ export default function App() {
               </button>
             )}
           </div>
-          <span className="disclaimer-note">
-            {loading ? "PyTorch 实时推理中..." : "PTB-XL Fold-10 真机推理 · 教学科研演示，不作临床诊断"}
-          </span>
+          <span className="disclaimer-note">{statusLabel}</span>
         </div>
 
         {errorMsg && (
@@ -366,6 +493,17 @@ export default function App() {
           )}
         </div>
       </main>
+
+      <ImportModal
+        open={importOpen}
+        engineMode={engineMode ?? "onnx"}
+        initialFile={droppedFile}
+        onClose={() => {
+          setImportOpen(false);
+          setDroppedFile(null);
+        }}
+        onApply={handleApplyImport}
+      />
     </>
   );
 }

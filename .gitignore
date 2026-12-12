@@ -16,9 +16,16 @@ __pycache__/
 /experiments/results/preds/
 /exports/
 
-# Frontend build & dependencies (keep frontend/dist/ tracked for zero-Node quick start)
+# Frontend build & dependencies (keep lean frontend/dist/ tracked for zero-Node quick start)
 /frontend/node_modules/
 /frontend/tsconfig.tsbuildinfo
+/frontend/public/ort/
+/frontend/public/models/
+/frontend/public/demo_cases.json
+/frontend/dist/ort/ort-wasm-simd-threaded.asyncify.*
+/frontend/dist/ort/ort-wasm-simd-threaded.jsep.*
+/frontend/dist/ort/ort-wasm-simd-threaded.jspi.*
+/frontend/dist/assets/*.wasm
 
 # OS & editor files
 .DS_Store

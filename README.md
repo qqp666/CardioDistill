@@ -29,9 +29,11 @@ Wearable single-lead ECG devices (typically recording Lead I) enable accessible 
    - Parallel multi-scale stem ($k \in \{3, 7, 15, 31\}$, spanning 30–310 ms at 100 Hz) captures both sharp QRS complexes and slow P/ST-T morphology, followed by 4 SE-ResNet stages and dual GAP + GMP pooling.
 3. **Interpretable 1D Grad-CAM++ & Pan-Tompkins Rhythm Telemetry**:
    - Computes temporal attribution maps $\in [0, 1]$ over `stage4` activations to highlight diagnostic QRS and ST-T intervals directly on the waveform, paired with real-time BPM, mean RR interval, SDNN, and in-band SNR telemetry.
-4. **Calibrated Wearable Noise Lab & Zero-Dataset Quick Start**:
+4. **Calibrated Wearable Noise Lab, Privacy-First Browser ONNX Mode & Apple Watch CSV Import**:
    - Injects four physically calibrated wearable artifacts (respiratory baseline wander, high-frequency EMG bursts, near-Nyquist 50 Hz powerline coupling, and multi-source combined interference within $\pm 0.2\text{ dB}$).
-   - Bundles pre-trained canonical checkpoints (`checkpoints/*.pt`), 12 anonymized PTB-XL Fold-10 cases (`demo_assets/cases.json`), and pre-built frontend assets (`frontend/dist/`) so the full workbench launches locally without downloading the dataset or installing Node.js.
+   - Runs **100% locally inside the browser** via `onnxruntime-web` WebAssembly (`frontend/public/models/student_1l_cardiodistill.onnx`, `2.91 MB`) with analytical 1D Grad-CAM++ and pure TypeScript Pan-Tompkins telemetry—requiring zero Python installation on static hosting (`frontend/dist/`).
+   - Supports drag-and-drop import for **Apple Watch / Apple Health ECG CSV** (auto-detecting 512 Hz metadata headers and European comma decimals), 12-lead CSV, 2-column time-series CSV, TXT, and JSON, complete with an interactive 10-second sliding-window selector and a built-in 30-second demo export (`frontend/public/sample_apple_watch_ecg.csv`).
+   - Also bundles canonical PyTorch checkpoints (`checkpoints/*.pt`), ONNX artifacts (`checkpoints/onnx/*.onnx`), 12 anonymized PTB-XL Fold-10 cases (`demo_assets/cases.json`), and a standalone `cardiodistill predict` CLI.
 
 ---
 
@@ -95,7 +97,7 @@ flowchart TB
         S1["Student MultiScaleSEResNet1D (C=32, 5.48 ms CPU)"]
         S2["5-Class Probabilities (NORM, MI, STTC, CD, HYP)"]
         S3["1D Grad-CAM++ Heatmap + Pan-Tompkins Telemetry"]
-        S4["FastAPI + Apple Liquid Glass React Workbench"]
+        S4["FastAPI / Browser ONNX + Apple Liquid Glass React Workbench"]
         S1 --> S2 --> S4
         S1 --> S3 --> S4
     end
@@ -175,7 +177,13 @@ All experiments enforce strict patient-disjoint splits on **PTB-XL v1.0.3 (100 H
 
 ## Installation & Quick Start
 
-Requires Python 3.10+. Pre-trained weights (`checkpoints/*.pt`), 12 anonymized Fold-10 cases (`demo_assets/cases.json`), and built frontend bundles (`frontend/dist/`) are tracked in Git—**no dataset download or Node.js installation is required** to launch the workbench.
+### Option A: Zero-Python Browser Offline Mode (Static Hosting)
+
+All ONNX student models (`student_1l_cardiodistill.onnx` and `student_1l_baseline.onnx`), lean WebAssembly runtime (`ort-wasm-simd-threaded.wasm`, verified at `17.2 ms` local WASM latency on the 30s 512 Hz Apple Watch sample CSV), and curated demo assets are bundled in `frontend/dist/`. Serve `frontend/dist/` with any static file server (or run `cd frontend && npx vite preview --host 127.0.0.1 --port 4173`), then click **导入波形** or drag an **Apple Watch / Apple Health ECG CSV** onto the page—all signal parsing and inference stay strictly on your device.
+
+### Option B: Python Workbench & CLI
+
+Requires Python 3.10+. Pre-trained PyTorch and ONNX weights, 12 anonymized Fold-10 cases (`demo_assets/cases.json`), and built frontend bundles (`frontend/dist/`) are ready to run without downloading PTB-XL or installing Node.js (`onnxruntime` is included in `.[dev]`; install `onnx` only if re-running `scripts/export_onnx.py`).
 
 ```bash
 git clone https://github.com/qqp666/CardioDistill.git
@@ -188,7 +196,7 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -e ".[dev]"
 ```
 
-### Launch Interactive Liquid Glass Workbench
+### Launch Interactive Liquid Glass Workbench (PyTorch + Offline ONNX Toggle)
 
 ```powershell
 # Windows one-click launcher (starts FastAPI on CPU and opens http://127.0.0.1:8000)
@@ -201,7 +209,14 @@ Or run the backend manually on any OS:
 uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-### Full Benchmark & Paper Reproduction
+### Screen Custom ECG Files via CLI
+
+```bash
+# Screen an Apple Watch 512 Hz CSV (defaults to ONNX Runtime on CPU; pass --json for pipeline integration)
+cardiodistill predict frontend/public/sample_apple_watch_ecg.csv --start-sec 5
+```
+
+### Full Benchmark, ONNX Export & Paper Reproduction
 
 ```powershell
 # 1. Download & preprocess PTB-XL 100 Hz (verifies 0 cross-split patient overlap)
@@ -210,8 +225,9 @@ python scripts/download_ptbxl.py
 # 2. Run 3-seed main experiments, ablations, lead configs & noise stress tests
 python scripts/run_experiments.py
 
-# 3. Export demo cases, generate 300 DPI figures & build Word paper
+# 3. Export demo cases, self-contained ONNX models + analytical Grad-CAM++ verification, figures & Word paper
 python scripts/export_demo_assets.py --device cpu
+python scripts/export_onnx.py
 python scripts/generate_figures.py
 python scripts/build_paper_docx.py
 ```
@@ -219,7 +235,7 @@ python scripts/build_paper_docx.py
 ### Verification
 
 ```bash
-pytest tests/test_core.py tests/test_api.py -q
+pytest tests/test_core.py tests/test_api.py tests/test_onnx_and_io.py -q
 ```
 
 ---

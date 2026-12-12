@@ -80,3 +80,51 @@ class GradCAM1DPlusPlus:
         else:
             cam_1d = np.zeros_like(cam_1d, dtype=np.float32)
         return np.clip(cam_1d, 0.0, 1.0).astype(np.float32)
+
+
+def analytical_gradcam1d_pp(
+    stage4_map: np.ndarray,
+    classifier_weight: np.ndarray,
+    class_idx: int,
+    target_len: int = 1000,
+) -> np.ndarray:
+    """Closed-form 1D Grad-CAM++ exact equivalent for global avg+max pooled Stage4 features."""
+    act = np.asarray(stage4_map, dtype=np.float64)
+    if act.ndim == 3:
+        act = act[0]
+    channels, time_steps = act.shape
+    w_row = np.asarray(classifier_weight, dtype=np.float64)[int(class_idx)]
+    w_avg = w_row[:channels]
+    w_max = w_row[channels : 2 * channels]
+
+    grad = np.broadcast_to((w_avg / float(time_steps))[:, None], (channels, time_steps)).copy()
+    argmax_idx = np.argmax(act, axis=1)
+    grad[np.arange(channels), argmax_idx] += w_max
+
+    grad2 = grad * grad
+    grad3 = grad2 * grad
+    denom = 2.0 * grad2 + np.sum(act * grad3, axis=1, keepdims=True) + 1e-8
+    alpha = np.where(grad != 0.0, grad2 / denom, 0.0)
+    weights = np.sum(alpha * np.maximum(grad, 0.0), axis=1, keepdims=True)
+    cam = np.maximum(np.sum(weights * act, axis=0), 0.0)
+
+    scale = float(time_steps) / float(target_len)
+    out = np.empty(target_len, dtype=np.float64)
+    for i in range(target_len):
+        rx = (i + 0.5) * scale - 0.5
+        if rx <= 0.0:
+            out[i] = cam[0]
+        elif rx >= time_steps - 1:
+            out[i] = cam[time_steps - 1]
+        else:
+            i0 = int(np.floor(rx))
+            frac = rx - i0
+            out[i] = (1.0 - frac) * cam[i0] + frac * cam[i0 + 1]
+
+    out = np.nan_to_num(out, nan=0.0, posinf=0.0, neginf=0.0)
+    max_val = float(out.max())
+    if max_val > 1e-8:
+        out = out / max_val
+    else:
+        out = np.zeros_like(out)
+    return np.clip(out, 0.0, 1.0).astype(np.float32)

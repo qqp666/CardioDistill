@@ -30,9 +30,11 @@
    - 并行四分支多尺度茎层（$k \in \{3, 7, 15, 31\}$，在 100 Hz 下覆盖 30–310 ms 感受野）同步感知高频 QRS 主波与低频 P/ST-T 形态，经 4 级 SE-ResNet 残差块与 GAP + GMP 双池化输出 5 类诊断概率。
 3. **1D Grad-CAM++ 时间归因与 Pan-Tompkins 节律监测**：
    - 针对末层特征 `stage4` 计算一维 Grad-CAM++ 时间关注热力图 $\in [0, 1]$，直接高亮 QRS 终末段、J 点及 ST-T 复极异常区间；同步提取心率（BPM）、平均 RR 间期、SDNN 变异性及带内信噪比。
-4. **精准信噪比校准噪声实验室与零数据集一键体验**：
+4. **校准噪声实验室、浏览器离线 ONNX 模式与 Apple Watch CSV 导入**：
    - 支持呼吸基线漂移、肌电高频突发、近奈奎斯特 50 Hz 工频耦合及多源复合伪影的 $\pm 0.2\text{ dB}$ 校准注入与压力评测。
-   - 仓库已内置标准预训练权重（`checkpoints/*.pt`）、12 例匿名 Fold-10 病例（`demo_assets/cases.json`）及前端静态打包产物（`frontend/dist/`），**克隆后无需下载数据集、无需安装 Node.js 即可一键运行**。
+   - 新增基于 `onnxruntime-web` 的**纯浏览器本地离线推理**（单模型 `2.91 MB`，配合解析型 1D Grad-CAM++ 与 TypeScript Pan-Tompkins 算法），静态部署 `frontend/dist/` 即可运行，无需安装 Python，数据全程不离开用户设备。
+   - 支持拖拽导入 **Apple Watch / 健康 App 心电 CSV**（自动识别中英文元数据头、`512 Hz` 采样率与欧美逗号小数）、12 导联 CSV、双列时序 CSV、TXT 及 JSON，并提供 10 秒滑动窗口预览与 30 秒内置示例文件（`frontend/public/sample_apple_watch_ecg.csv`）。
+   - 同时内置 PyTorch 与 ONNX 权重（`checkpoints/`）、12 例匿名 Fold-10 病例（`demo_assets/cases.json`）及命令行推理工具 `cardiodistill predict`。
 
 ---
 
@@ -95,7 +97,7 @@ flowchart TB
         S1["学生 MultiScaleSEResNet1D (C=32, CPU 5.48 ms)"]
         S2["五类异常概率输出 (NORM, MI, STTC, CD, HYP)"]
         S3["1D Grad-CAM++ 热力归因 + Pan-Tompkins 节律指标"]
-        S4["FastAPI 后端 + Apple Liquid Glass React 工作台"]
+        S4["FastAPI 后端 / 浏览器离线 ONNX + Apple Liquid Glass 工作台"]
         S1 --> S2 --> S4
         S1 --> S3 --> S4
     end
@@ -175,7 +177,13 @@ flowchart TB
 
 ## 安装与快速上手
 
-需要 Python 3.10+。仓库已内置预训练标准权重（`checkpoints/*.pt`）、12 例匿名测试病例（`demo_assets/cases.json`）及前端静态打包资源（`frontend/dist/`），**克隆后无需下载数据集，也无需安装 Node.js** 即可直接运行：
+### 方式一：纯浏览器离线 ONNX 模式（免装 Python，静态托管可用）
+
+`frontend/dist/` 已打包好自包含 ONNX 模型（`student_1l_cardiodistill.onnx` 与 `student_1l_baseline.onnx`）、精简 WASM 运行时（在 30 秒 512 Hz Apple Watch 示例心电 CSV 上实测浏览器离线推理延迟 `17.2 ms`）与匿名演示病例。任意静态服务器托管 `frontend/dist/`（或运行 `cd frontend && npx vite preview --host 127.0.0.1 --port 4173`）即可直接在浏览器打开，点击 **导入波形** 或将 Apple Watch 导出的心电 CSV 拖入页面，全程本地解析与离线推理。
+
+### 方式二：完整 Python 工作台与命令行工具
+
+需要 Python 3.10+。仓库已内置预训练权重、12 例匿名测试病例及前端静态打包资源，**克隆后无需下载 PTB-XL 数据集，也无需安装 Node.js** 即可直接运行（`onnxruntime` 已包含在 `.[dev]` 中；仅需重新运行 `scripts/export_onnx.py` 导出模型时再安装 `onnx`）：
 
 ```powershell
 git clone https://github.com/qqp666/CardioDistill.git
@@ -184,7 +192,7 @@ python -m venv .venv
 .venv\Scripts\pip.exe install -e ".[dev]"
 ```
 
-### 一键启动液态玻璃交互工作台
+### 一键启动液态玻璃交互工作台（支持 PyTorch / 离线 ONNX 双引擎切换）
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/start_app.ps1
@@ -196,12 +204,19 @@ powershell -ExecutionPolicy Bypass -File scripts/start_app.ps1
 uvicorn backend.app:app --host 127.0.0.1 --port 8000
 ```
 
-### 从零复现实验、图表与课程论文
+### 命令行单文件快速筛查
+
+```bash
+cardiodistill predict frontend/public/sample_apple_watch_ecg.csv --start-sec 5
+```
+
+### 从零复现实验、ONNX 导出、图表与课程论文
 
 ```powershell
 python scripts/download_ptbxl.py
 python scripts/run_experiments.py
 python scripts/export_demo_assets.py --device cpu
+python scripts/export_onnx.py
 python scripts/generate_figures.py
 python scripts/build_paper_docx.py
 ```
@@ -209,7 +224,7 @@ python scripts/build_paper_docx.py
 ### 测试验证
 
 ```bash
-pytest tests/test_core.py tests/test_api.py -q
+pytest tests/test_core.py tests/test_api.py tests/test_onnx_and_io.py -q
 ```
 
 ---

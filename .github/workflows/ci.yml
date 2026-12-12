@@ -28,4 +28,4 @@ jobs:
 
       - name: Run unit and FastAPI integration tests
         run: |
-          pytest tests/test_core.py tests/test_api.py -q
+          pytest tests/test_core.py tests/test_api.py tests/test_onnx_and_io.py -q

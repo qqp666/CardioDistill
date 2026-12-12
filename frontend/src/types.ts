@@ -4,7 +4,23 @@ export type NoiseType = "none" | "baseline_wander" | "emg" | "powerline_50hz" | 
 
 export type WorkspaceTab = "monitor" | "distill" | "noise";
 
+export type EngineMode = "onnx" | "backend";
+
 export type ProbMap = Record<SuperclassCode, number>;
+
+export interface OfflineDemoCase {
+  case_id: string;
+  ecg_id: number | null;
+  title: string;
+  age: number | null;
+  sex: string;
+  ground_truth: SuperclassCode[];
+  scp_codes: Record<string, number>;
+  sampling_rate_hz: number;
+  lead_names: string[];
+  signals_12lead: number[][];
+  teacher_12l_probs?: ProbMap;
+}
 
 export interface CaseSummary {
   case_id: string;
@@ -81,6 +97,8 @@ export interface AnalyzeRequestPayload {
   focus_class: SuperclassCode | null;
   seed?: number;
   custom_label?: string;
+  sampling_rate_hz?: number;
+  start_sec?: number;
 }
 
 export const CLASS_META: { key: SuperclassCode; label: string }[] = [

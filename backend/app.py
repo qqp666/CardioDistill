@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from cardiodistill import LEAD_NAMES, SUPERCLASSES
+from cardiodistill.data.ecg_io import extract_window_10s
 from cardiodistill.data.ptbxl import normalize_ecg
 from cardiodistill.explain.gradcam1d import GradCAM1DPlusPlus
 from cardiodistill.explain.signal_metrics import analyze_ecg_signal
@@ -52,6 +53,8 @@ class AnalyzeRequest(BaseModel):
     focus_class: str | None = Field(default=None, description="Superclass code for 1D Grad-CAM++")
     seed: int = Field(default=42, description="Deterministic RNG seed for noise synthesis")
     custom_label: str | None = Field(default=None, description="Optional custom label for uploaded waveform")
+    sampling_rate_hz: float | None = Field(default=None, description="Original sampling rate in Hz for custom input")
+    start_sec: float = Field(default=0.0, description="Start offset in seconds for custom 10s window")
 
 
 def _resolve_ckpt(canonical: Path, fallback: Path) -> Path:
@@ -243,7 +246,12 @@ def post_analyze(req: AnalyzeRequest) -> dict[str, Any]:
         raw_12 = np.asarray(req.signals_12lead, dtype=np.float32)
         if raw_12.ndim != 2 or raw_12.shape[0] != 12 or raw_12.shape[1] < 200:
             raise HTTPException(status_code=422, detail="signals_12lead must have shape (12, >=200).")
-        if raw_12.shape[1] != 1000:
+        if req.sampling_rate_hz is not None and req.sampling_rate_hz > 0:
+            raw_12 = np.stack(
+                [extract_window_10s(ch, fs=req.sampling_rate_hz, start_sec=req.start_sec) for ch in raw_12],
+                axis=0,
+            )
+        elif raw_12.shape[1] != 1000:
             raw_12 = np.stack([_resample_1d(ch, 1000) for ch in raw_12], axis=0)
         norm_12 = normalize_ecg(raw_12)
         lead1_clean = norm_12[0].astype(np.float32, copy=True)
@@ -264,7 +272,10 @@ def post_analyze(req: AnalyzeRequest) -> dict[str, Any]:
         arr = arr[np.isfinite(arr)]
         if arr.size < 200:
             raise HTTPException(status_code=422, detail="signal_1lead requires at least 200 finite samples.")
-        resampled = _resample_1d(arr, 1000)
+        if req.sampling_rate_hz is not None and req.sampling_rate_hz > 0:
+            resampled = extract_window_10s(arr, fs=req.sampling_rate_hz, start_sec=req.start_sec)
+        else:
+            resampled = _resample_1d(arr, 1000)
         lead1_clean = normalize_ecg(resampled[None, :])[0]
         case_meta = {
             "case_id": "CUSTOM-1L",
