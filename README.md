@@ -5,8 +5,8 @@
 <p align="center">
   <a href="README.md"><b>🇨🇳 简体中文主页</b></a> &nbsp;|&nbsp;
   <a href="README_en.md"><b>🇺🇸 English Documentation</b></a> &nbsp;|&nbsp;
-  <a href="paper/course_paper.docx"><b>📄 课程论文 (Word)</b></a> &nbsp;|&nbsp;
-  <a href="docs/assets/cardiodistill-explainer-zh.mp4"><b>🎬 讲解视频 (02:21)</b></a>
+  <a href="paper/102400225_邱青鹏_医学人工智能导论.docx"><b>📄 课程论文 (Word)</b></a> &nbsp;|&nbsp;
+  <a href="docs/assets/cardiodistill-explainer-zh.mp4"><b>🎬 讲解视频 (02:22)</b></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#-配音讲解剪辑视频0221-全流程导览">🎬 视频讲解</a> &nbsp;·&nbsp;
+  <a href="#video-walkthrough">🎬 视频讲解</a> &nbsp;·&nbsp;
   <a href="#-核心科研问题与四大创新">💡 核心创新</a> &nbsp;·&nbsp;
   <a href="#-apple-liquid-glass-交互工作台实机动态图解">🖥️ 动态工作台</a> &nbsp;·&nbsp;
   <a href="#-系统架构与数学原理">📐 架构原理</a> &nbsp;·&nbsp;
@@ -30,43 +30,44 @@
 ---
 
 > [!IMPORTANT]
-> **课程研究与非临床诊断声明**：CardioDistill 为《医学人工智能导论》课程开源科研与工程作品。工作台与命令行输出均反映深度神经网络在公开 PTB-XL 队列上学习的统计特征与时间注意力分数，**仅用于教学科研演示，严禁用于任何真实临床诊断或医疗决策**。
+> **课程研究与非临床诊断声明**：CardioDistill 为《医学人工智能导论》课程论文[《基于置信度门控跨导联蒸馏的单导联心电筛查与离线归因》](paper/102400225_邱青鹏_医学人工智能导论.docx)配套的开源科研与工程作品。工作台与命令行输出均反映深度神经网络在公开 PTB-XL 队列上学习的统计特征与时间注意力分数，**仅用于教学科研演示，严禁用于任何真实临床诊断或医疗决策**。
 
 ## ⚡ 30 秒看懂 CardioDistill
 
-面向**智能手表等可穿戴单导联心电（Lead I）**面临的空间视野受限、可解释性不足与隐私上传顾虑，**CardioDistill** 将 **12 导联临床教师模型（2.97M 参数）** 通过**样本级置信度门控双层知识蒸馏**压缩进 **0.74M 参数单导联学生网络**，并进一步导出为 **2.91 MB 自包含 ONNX 模型**，实现**无需安装 Python 的纯浏览器本地离线筛查**与 **Apple Watch 心电 CSV 拖拽解析**。
+面向**智能手表等可穿戴单导联心电（Lead I）**面临的空间视野受限、可解释性不足与隐私上传顾虑，**CardioDistill** 将 **12 导联临床教师模型（2.97M 参数）** 通过**样本级置信度门控双层知识蒸馏**压缩进 **0.74M 参数单导联学生网络**，并进一步导出为 **`2,914.4 KB`（约 `2.85 MB`）自包含 ONNX 模型**，实现**无需安装 Python 的纯浏览器本地离线筛查**与 **Apple Watch 心电 CSV 拖拽解析**。
 
 | 关键维度 | 核心量化指标 | 工程与学术意义 |
 | :--- | :--- | :--- |
 | **模型轻量化** | **`2,967,685` → `742,405` 参数（`-74.98%`）** | 蒸馏后完全剥离 12 导联教师与特征投影头，边缘零附加计算 |
-| **端侧推理速度** | **CPU `5.48 ms`（`2.04×` 加速） · 浏览器 WASM `17.2 ms`** | 满足穿戴端毫秒级响应与纯前端隐私离线分析 |
+| **端侧推理速度** | **CPU `5.48 ms`（`2.04×` 加速） · 浏览器 WASM `17.2–20.9 ms`** | 满足穿戴端毫秒级响应与纯前端隐私离线分析 |
 | **跨导联蒸馏增益** | **Macro-F1 `0.6172`（1L 最高） · 三种子方差 `↓70.6%`** | `CardioDistill-1L` 稳居单导联最高 F1，同时大幅收敛随机波动 |
-| **可解释性精度** | **解析型 1D Grad-CAM++ 误差 `< 5e-4`** | 浏览器端无需自动求导即可精准复现 PyTorch QRS / ST-T 热力归因 |
+| **可解释性精度** | **解析型 1D Grad-CAM++ 实测最大误差 `3.53e-5`（`< 5e-4`）** | 浏览器端无需自动求导即可精准复现 PyTorch QRS / ST-T 热力归因 |
 | **真实世界适配** | **支持 Apple Watch 512 Hz CSV + 10s 滑窗** | 自动解析中英文健康导出头、欧美逗号小数与多导联时间序列 |
 | **工程与论文完备度** | **25 项 Pytest 全通 + CI + 300 DPI 图表 + Word 论文** | 克隆仓库无需下载 PTB-XL 数据集、无需安装 Node.js 即可运行 |
 
 ---
 
-## 🎬 配音讲解剪辑视频（02:21 全流程导览）
+<a id="video-walkthrough"></a>
+## 🎬 配音讲解剪辑视频（02:22 全流程导览 · 逐词实时字幕）
 
-https://github.com/user-attachments/assets/489af7bd-2c0f-47af-a403-2caf3b5d0bf5
+https://github.com/user-attachments/assets/8d766f89-70e3-4c15-a6ec-b871ecaef08a
 
 <p align="center">
-  <sub><b>🎬 1280×720 · 24fps · 02:21 · 中文神经网络配音 + 动态字幕 + 背景音效 · 仓库离线备份：<a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a></b></sub>
+  <sub><b>🎬 1280×720 · 24fps · 02:22 · 中文神经网络配音 + 逐词实时高亮字幕 + 背景音效 · 仓库备份：<a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a> · <a href="docs/assets/cardiodistill-explainer-zh.srt"><code>SRT 字幕</code></a></b></sub>
 </p>
 
 ### 视频 8 章节剪辑时间轴
 
 | 章节 | 时间区间 | 时长 | 核心画面与讲解内容 |
 | :--- | :---: | :---: | :--- |
-| **01 开场痛点** | `00:00 - 00:19` | `19.7s` | 动态心电扫频冷开场 + 指标动画弹出，阐明穿戴单导联空间信息缺口 |
+| **01 开场痛点** | `00:00 - 00:19` | `19.6s` | 动态心电扫频冷开场 + 指标动画弹出，阐明穿戴单导联空间信息缺口 |
 | **02 门控双层蒸馏** | `00:19 - 00:36` | `16.5s` | 架构图 Ken Burns 推镜展示冻结 12 导联教师、样本一致性门控 $g_i$ 与特征投影对齐 |
-| **03 实时监护归因** | `00:36 - 00:52` | `15.8s` | 实机演示 60fps 扫频示波、双色 1D Grad-CAM++ 热力柱、BPM/SDNN 及 12 导联切换 |
-| **04 蒸馏解剖室** | `00:52 - 01:09` | `16.9s` | 12 导联贝塞尔光纤流拓扑、心梗置信度跃升 `+30.9%`（`63.5% → 94.4%`）与交互热点切换 |
+| **03 实时监护归因** | `00:36 - 00:51` | `15.7s` | 实机演示 60fps 扫频示波、双色 1D Grad-CAM++ 热力柱、BPM/SDNN 及 12 导联切换 |
+| **04 蒸馏解剖室** | `00:51 - 01:09` | `17.8s` | 12 导联贝塞尔光纤流拓扑、心梗置信度跃升 `+30.9%`（`63.5% → 94.4%`）与交互热点切换 |
 | **05 噪声压力测试** | `01:09 - 01:26` | `17.3s` | `±0.2 dB` 校准基线/肌电/工频/复合伪影切换，同轴斜纹残差对比与坦诚边界分析 |
-| **06 离线手表导入** | `01:26 - 01:45` | `19.0s` | 一键切入纯浏览器**离线 ONNX** 模式，加载 30s `512 Hz` Apple Watch CSV 并滑动 10s 窗口 |
-| **07 基准与消融** | `01:45 - 02:01` | `16.5s` | PTB-XL v1.0.3 三随机种子主实验、消融（`NoGate`/`Lead II`/`I+II`）与噪声退化曲线 |
-| **08 开源复现** | `02:01 - 02:20` | `19.0s` | 终端实测 `cardiodistill predict` CLI 输出、`25/25 Pytest` 通过徽章与非临床声明 |
+| **06 离线手表导入** | `01:26 - 01:45` | `18.9s` | 一键切入纯浏览器**离线 ONNX** 模式，加载 30s `512 Hz` Apple Watch CSV 并滑动 10s 窗口 |
+| **07 基准与消融** | `01:45 - 02:03` | `17.7s` | PTB-XL v1.0.3 三随机种子主实验、消融（`NoGate`/`Lead II`/`I+II`）与噪声退化曲线 |
+| **08 开源复现** | `02:03 - 02:22` | `18.9s` | 终端实测 `cardiodistill predict` CLI 输出、`25/25 Pytest` 通过徽章与非临床声明 |
 
 ---
 
@@ -75,9 +76,9 @@ https://github.com/user-attachments/assets/489af7bd-2c0f-47af-a403-2caf3b5d0bf5
 | 现实工程与科研痛点 | CardioDistill 的解决设计 | 实测验证结果 |
 | :--- | :--- | :--- |
 | **1. 单导联空间缺失**：手表仅含 Lead I，对心梗 `MI` 与传导阻滞 `CD` 表现受限 | **置信度门控双层蒸馏（`ConfidenceGatedDualKDLoss`）**：训练期联合迁移 12 导联响应分布与非线性隐层表征 | Lead I `Macro-F1` 达 **`0.6172`**，三随机种子方差降低 **`70.6%`**，训练后零推理负担 |
-| **2. 难分样本负迁移**：多标签心电存在教师模型误判或模糊病例，硬对齐易拉偏学生 | **样本级教师一致性门控 $g_i \in [0.2, 1.0]$**：按教师与真值一致性动态降权模糊样本 | 移除门控（`NoGate`）后 `AUROC` 由 `0.8360` 降至 `0.8349`、`F1` 由 `0.6183` 降至 `0.6162` |
-| **3. 黑盒预测不可信**：医疗 AI 若只输出单数字，医生与师生无法核查模型依据 | **解析型 1D Grad-CAM++ + Pan-Tompkins 节律监测**：在浏览器 WASM 零求导环境下闭式精准计算热力图 | 与 PyTorch 原生 `GradCAM1DPlusPlus` 全五类最大误差 **`< 5e-4`**，同步输出 BPM/SDNN |
-| **4. 隐私顾虑与环境门槛**：传统模型需配 Python 后端且上传个人心电存在隐私风险 | **浏览器 WebAssembly ONNX + 智能 CSV 导入器**：`2.91 MB` 模型在前端本地直接推理 | 断网/纯静态托管下 **`17.2 ms`** 完成分析，支持 Apple Watch `512 Hz` 与欧美逗号小数 |
+| **2. 难分样本负迁移**：多标签心电存在教师模型误判或模糊病例，硬对齐易拉偏学生 | **样本级教师一致性门控 $g_i \in [0.2, 1.0]$**：按教师与真值一致性动态降权模糊样本 | 单随机种子下移除门控（`NoGate`）后 `AUROC 0.8360 → 0.8349`、`F1 0.6183 → 0.6162`（`ECE 0.0480` vs `0.0512`、`STTC 0.8811` vs `0.8805`），呈小幅正向趋势，仍有待多种子复核 |
+| **3. 黑盒预测不可信**：医疗 AI 若只输出单数字，医生与师生无法核查模型依据 | **解析型 1D Grad-CAM++ + Pan-Tompkins 节律监测**：在浏览器 WASM 零求导环境下闭式精准计算热力图 | 与 PyTorch 原生 `GradCAM1DPlusPlus` 全五类最大绝对误差 **`3.53e-5`（`< 5e-4`）**，同步输出 BPM/SDNN |
+| **4. 隐私顾虑与环境门槛**：传统模型需配 Python 后端且上传个人心电存在隐私风险 | **浏览器 WebAssembly ONNX + 智能 CSV 导入器**：`2.85 MB`（`2,914.4 KB`）模型在前端本地直接推理 | 断网/纯静态托管下 **`17.2–20.9 ms`** 完成分析，支持 Apple Watch `512 Hz` 与欧美逗号小数 |
 
 ---
 
@@ -172,7 +173,7 @@ flowchart TB
     end
 
     subgraph Student["4. 边缘学生模型 (0.74M) · 双端推理工作台"]
-        S1["学生 MultiScaleSEResNet1D (C=32 · 5.48 ms CPU · 2.91 MB ONNX)"]
+        S1["学生 MultiScaleSEResNet1D (C=32 · 5.48 ms CPU · 2.85 MB ONNX)"]
         S2["五类诊断概率 (NORM, MI, STTC, CD, HYP)"]
         S3["解析型 1D Grad-CAM++ 归因 + Pan-Tompkins BPM/SDNN"]
         S4["FastAPI PyTorch 后端 / 浏览器本地 ONNX WASM 离线引擎"]
@@ -201,7 +202,7 @@ flowchart TB
 2. **浏览器零求导闭式 1D Grad-CAM++ (`frontend/src/engine/onnxInference.ts` · `src/cardiodistill/explain/gradcam1d.py`)**：
    对于末层特征图 $A \in \mathbb{R}^{C \times T}$（$C=256, T=125$）经 GAP + GMP 拼接再过线性层 $W \in \mathbb{R}^{5 \times 2C}$ 的网络结构，第 $c$ 类 logit 对特征图任意位置的偏导存在精确解析闭式解：
    $$\frac{\partial z_c}{\partial A_{k,t}} = \frac{W_{c,k}}{T} + W_{c, C+k}\cdot \mathbb{I}\left[t = \arg\max_{\tau} A_{k,\tau}\right]$$
-   据此直接套用 Grad-CAM++ 二阶/三阶梯度归一化加权，再通过与 PyTorch `F.interpolate(..., mode="linear", align_corners=False)` 完全对齐的线性插值映射回 $L=1000$ 采样点，在浏览器 WebAssembly 中无需任何反向传播即可得到与 PyTorch 误差 `< 5e-4` 的时域归因曲线。
+   据此直接套用 Grad-CAM++ 二阶/三阶梯度归一化加权，再通过与 PyTorch `F.interpolate(..., mode="linear", align_corners=False)` 完全对齐的线性插值映射回 $L=1000$ 采样点，在浏览器 WebAssembly 中无需任何反向传播即可得到与 PyTorch 实测最大误差 `3.53e-5`（远低于 `< 5e-4` 验收阈值）的时域归因曲线。
 
 3. **抗混叠降采样与可穿戴噪声校准**：
    - 导入高于 110 Hz 的穿戴记录（如 Apple Watch 512 Hz）时，先按降采样比 $k = \lfloor f_s / 100 \rceil$ 做边界保真均值滤波抗混叠，再线性插值到 `1000` 点（10 秒 @ 100 Hz）。
@@ -225,6 +226,8 @@ flowchart TB
 | Student-1L-FeatKD (特征蒸馏) | 742,405 | 5.48 ms | 0.8358 ± 0.0008 | 0.6498 ± 0.0030 | 0.6119 ± 0.0017 | 0.0267 ± 0.0045 | 0.8788 | 0.8222 |
 | **CardioDistill-1L (本方案)** | **742,405** | **5.48 ms** | 0.8357 ± **0.0005** | 0.6489 ± 0.0016 | **0.6172 ± 0.0028** | 0.0427 ± 0.0181 | **0.8803** | 0.8216 |
 
+> 注：三个随机种子仅用于粗略估计标准差，`0.001` 量级的 AUROC 差异不宜过度解读；软标签响应蒸馏在提升排序与阈值稳定性的同时会抬升校准误差（ECE `0.0220 → 0.0427`）。
+
 <p align="center">
   <img src="paper/figures/fig2_main_comparison.png" alt="三随机种子五类异常主实验对比" width="49%"/>
   <img src="paper/figures/fig3_roc_curves.png" alt="Fold-10 测试集 ROC 曲线对比" width="49%"/>
@@ -246,24 +249,28 @@ flowchart TB
 | 2-Lead-Base | I + II | — | — | **0.8856** | **0.7363** | 0.6719 | 0.0311 | 0.8679 | **0.9181** |
 | 2-Lead-CardioDistill | I + II | 是 | 2.0 | 0.8852 | 0.7354 | **0.6746** | 0.0442 | **0.8725** | 0.9138 |
 
-### 实验 3：校准可穿戴噪声压力测试（三随机种子 Macro-AUROC） & ONNX 一致性校验
+> 注：单种子下 `NoGate` 消融差异与三随机种子方差处于同一量级，仅表明门控对判别指标呈小幅正向趋势；将单电极转为 `Lead II` 后可整体提升 AUROC / F1 / MI / STTC（`CD` 持平，`0.8701` vs `0.8707`），而扩展至 `I + II` 双导联可弥补单导联基线（`0.8340`）与同种子 12 导联教师（`0.9148`）间约 `63%–64%` 的差距。
+
+### 实验 3：校准可穿戴噪声压力测试（三随机种子 Macro-AUROC 均值 ± 标准差） & ONNX 一致性校验
 
 | 噪声类型 | 对比模型 | Clean | 20 dB | 15 dB | 10 dB | 5 dB |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| 呼吸基线漂移 (`baseline_wander`) | Student-1L-Base | 0.8347 | 0.8350 | 0.8352 | 0.8349 | 0.8331 |
-| 呼吸基线漂移 (`baseline_wander`) | **CardioDistill-1L** | **0.8357** | **0.8361** | **0.8362** | **0.8360** | **0.8347** |
-| 肌电突发伪影 (`emg`) | Student-1L-Base | 0.8347 | 0.8349 | 0.8346 | **0.8329** | **0.8272** |
-| 肌电突发伪影 (`emg`) | CardioDistill-1L | **0.8357** | **0.8358** | **0.8351** | 0.8324 | 0.8249 |
-| 50 Hz 近奈奎斯特耦合 (`powerline_50hz`) | Student-1L-Base | 0.8347 | 0.8347 | **0.8345** | **0.8332** | **0.8266** |
-| 50 Hz 近奈奎斯特耦合 (`powerline_50hz`) | CardioDistill-1L | **0.8357** | **0.8355** | 0.8341 | 0.8280 | 0.8174 |
-| 多源复合干扰 (`combined`) | Student-1L-Base | 0.8347 | 0.8348 | 0.8347 | 0.8340 | **0.8303** |
-| 多源复合干扰 (`combined`) | **CardioDistill-1L** | **0.8357** | **0.8362** | **0.8364** | **0.8352** | 0.8291 |
+| 呼吸基线漂移 (`baseline_wander`) | Student-1L-Base | 0.8347 ± 0.0017 | 0.8350 ± 0.0015 | 0.8352 ± 0.0016 | 0.8349 ± 0.0017 | 0.8331 ± 0.0015 |
+| 呼吸基线漂移 (`baseline_wander`) | **CardioDistill-1L** | **0.8357 ± 0.0005** | **0.8361 ± 0.0005** | **0.8362 ± 0.0006** | **0.8360 ± 0.0009** | **0.8347 ± 0.0013** |
+| 肌电突发伪影 (`emg`) | Student-1L-Base | 0.8347 ± 0.0017 | 0.8349 ± 0.0016 | 0.8346 ± 0.0013 | **0.8329 ± 0.0010** | **0.8272 ± 0.0010** |
+| 肌电突发伪影 (`emg`) | CardioDistill-1L | **0.8357 ± 0.0005** | **0.8358 ± 0.0006** | **0.8351 ± 0.0017** | 0.8324 ± 0.0033 | 0.8249 ± 0.0056 |
+| 50 Hz 近奈奎斯特耦合 (`powerline_50hz`) | Student-1L-Base | 0.8347 ± 0.0017 | 0.8347 ± 0.0016 | **0.8345 ± 0.0014** | **0.8332 ± 0.0015** | **0.8266 ± 0.0031** |
+| 50 Hz 近奈奎斯特耦合 (`powerline_50hz`) | CardioDistill-1L | **0.8357 ± 0.0005** | **0.8355 ± 0.0010** | 0.8341 ± 0.0037 | 0.8280 ± 0.0115 | 0.8174 ± 0.0172 |
+| 多源复合干扰 (`combined`) | Student-1L-Base | 0.8347 ± 0.0017 | 0.8348 ± 0.0021 | 0.8347 ± 0.0021 | 0.8340 ± 0.0018 | **0.8303 ± 0.0014** |
+| 多源复合干扰 (`combined`) | **CardioDistill-1L** | **0.8357 ± 0.0005** | **0.8362 ± 0.0008** | **0.8364 ± 0.0015** | **0.8352 ± 0.0028** | 0.8291 ± 0.0055 |
 
-| 部署格式 / 运行时校验指标 | 体积 | Logits 最大绝对误差 | 解析型 Grad-CAM++ 最大误差 | 实测端到端延迟 |
+| 运行时 / 产物形态 | 模型或运行库体积 | Logits 最大绝对误差 | 解析型 Grad-CAM++ 最大误差 | 实测单条延迟 |
 | :--- | :---: | :---: | :---: | :---: |
-| `student_1l_cardiodistill.onnx` (Python ORT CPU) | `2914.4 KB` | **`7.15e-07`** | **`3.53e-05` (`< 5e-4`)** | CLI 含加载 `290.05 ms` |
-| `student_1l_baseline.onnx` (Python ORT CPU) | `2914.4 KB` | **`3.58e-07`** | — | 与 PyTorch 数值对齐 |
-| 浏览器离线 `onnxruntime-web/wasm` (精简单 WASM) | `14.16 MB` WASM | 与本地 ONNX 一致 | 零自动求导闭式实时计算 | **`17.2 - 20.9 ms`** |
+| PyTorch CPU（Teacher-12L） | 2,967,685 参数 | 基准参考 | — | 11.17 ms |
+| PyTorch CPU（CardioDistill-1L） | 742,405 参数 | 基准参考 | 基准参考 | 5.48 ms |
+| `student_1l_cardiodistill.onnx` (ORT CPU) | `2,914.4 KB` | **`7.15e-07`** | **`3.53e-05` (`< 5e-4`)** | CLI 含加载 `290.05 ms` |
+| `student_1l_baseline.onnx` (ORT CPU) | `2,914.4 KB` | **`3.58e-07`** | — | 与 PyTorch 数值对齐 |
+| 浏览器离线 `onnxruntime-web/wasm` | `2.85 MB` ONNX + `14.16 MB` WASM | 与本地 ONNX 一致 | 无自动求导闭式实时计算 | **`17.2–20.9 ms`** |
 
 <p align="center">
   <img src="paper/figures/fig4_ablation_leads.png" alt="消融与多导联配置对比" width="32%"/>
@@ -275,9 +282,10 @@ flowchart TB
 
 ## ⚖️ 诚实研究边界与后续方向
 
-1. **单导联客观物理上界**：仅靠 Lead I 仍较 12 导联教师（`0.9115`）存在约 7.5% AUROC 差距；实验表明增加单路正交导联（`I + II`）可立刻将 AUROC 推高至 `0.8852`，是最具性价比的双电极穿戴硬件方案。
-2. **极强高频混叠噪声敏感性**：由于实验基于洁净信号进行响应/特征蒸馏，在 `5 dB` 近奈奎斯特 50 Hz 与强烈肌电突发下，蒸馏学生退化略快于基线（`0.8174` vs `0.8266`），指明了“带噪一致性蒸馏 + 硬件陷波滤波”的明确改进路径。
-3. **概率校准（ECE）与外部队列**：软蒸馏略微抬升了预测置信度锐度（ECE `0.0220 → 0.0427`），且当前仅在德国 PTB-XL 静态队列训练验证，未来需结合温度缩放后校准并在 CPSC2018 / 真实动态穿戴队列上评估跨中心泛化。
+1. **单导联客观物理上界**：仅靠 Lead I 仍较 12 导联教师（`0.9115`）存在约 `7.6` 个百分点 Macro-AUROC 差距（`0.8357` vs `0.9115`）；实验表明增加单路正交导联组成 `I + II` 可立刻将 AUROC 推高至 `0.8852–0.8856`，弥补与同种子 12 导联教师（`0.9148`）间约 `63%–64%` 的差距，是最具性价比的双电极穿戴硬件方案。
+2. **100 Hz 奈奎斯特限制与强高频噪声敏感性**：在 `100 Hz` 采样率下 50 Hz 工频恰位于奈奎斯特边界；由于蒸馏全程基于洁净波形，在 `5 dB` 近奈奎斯特 50 Hz（`0.8174 ± 0.0172` vs `0.8266 ± 0.0031`）与强烈肌电突发下，蒸馏学生退化快于基线。未来在 `250–512 Hz` 真实硬件降采样前执行硬件/数字陷波滤波，并引入类似 **Noisy Student** 思路的带噪一致性蒸馏，有望补齐该短板。
+3. **概率校准（ECE）漂移**：软标签响应蒸馏抬升了预测置信度锐度（ECE `0.0220 → 0.0427`），后续需在验证集上补充温度缩放后校准以输出可靠风险概率。
+4. **队列域偏移与外部跨中心验证**：PTB-XL 采集自欧洲医疗中心临床静息设备；虽然系统已打通 Apple Watch 512 Hz CSV 本地离线推理，但仍缺少独立外部临床队列（如 **CPSC2018**）与真实多中心穿戴随访数据的跨中心评估。
 
 ---
 
@@ -286,28 +294,29 @@ flowchart TB
 ```text
 CardioDistill/
 ├── paper/
-│   ├── course_paper.docx               # 📄 《医学人工智能导论》排版成品 Word 课程论文（含 3 张三线表、7 幅插图、12 篇规范文献）
-│   ├── course_paper.md                 # 课程论文 Markdown 原稿
-│   └── figures/fig1..fig7.png          # 300 DPI 架构、主实验、ROC、消融、噪声曲线、波形归因与工作台高分插图
+│   ├── 102400225_邱青鹏_医学人工智能导论.docx  # 📄 排版成品 Word 课程论文（含 4 张三线表、7 幅插图、16 篇规范文献）
+│   ├── course_paper.md                     # 课程论文 Markdown 原稿
+│   └── figures/fig1..fig7.png              # 300 DPI 架构、主实验、ROC、消融、噪声曲线、波形归因与工作台高分插图
 ├── docs/assets/
-│   ├── hero-banner.svg                 # 动态 SVG 顶部封面横幅
-│   ├── cardiodistill-explainer-zh.mp4  # 🎬 02:21 全流程配音剪辑讲解视频（8.28 MB）
-│   ├── workbench-demo.gif              # 全工作台动态预览图（1.01 MB）
-│   ├── apple-watch-import.gif          # Apple Watch 512Hz 离线导入动态图（0.45 MB）
-│   └── noise-stress-demo.gif           # 校准噪声实验室动态图（0.30 MB）
+│   ├── hero-banner.svg                     # 动态 SVG 顶部封面横幅
+│   ├── cardiodistill-explainer-zh.mp4      # 🎬 02:22 全流程配音剪辑讲解视频（逐词实时字幕 · 8.47 MB）
+│   ├── cardiodistill-explainer-zh.srt      # 📝 视频逐词/分句同步字幕文件（33 条字幕）
+│   ├── workbench-demo.gif                  # 全工作台动态预览图（1.00 MB）
+│   ├── apple-watch-import.gif              # Apple Watch 512Hz 离线导入动态图（0.44 MB）
+│   └── noise-stress-demo.gif               # 校准噪声实验室动态图（0.31 MB）
 ├── src/cardiodistill/
-│   ├── models/multiscale_resnet1d.py   # 多尺度 SE-ResNet-1D 骨干与训练期 FeatureProjector
-│   ├── training/distillation.py        # ConfidenceGatedDualKDLoss 核心蒸馏损失实现
-│   ├── explain/gradcam1d.py            # PyTorch 1D Grad-CAM++ 与闭式解析等价实现
-│   ├── explain/signal_metrics.py       # Pan-Tompkins QRS R 波检测、BPM、SDNN、RMSSD 与信噪比估算
-│   ├── robustness/noise.py             # 四类可穿戴伪影的 ±0.2 dB 精确校准注入器
-│   ├── data/{ptbxl.py, ecg_io.py}      # 严格零患者泄漏划分 + Apple Watch / CSV / WFDB 通用解析器
-│   └── cli.py                          # `cardiodistill predict` 独立命令行工具
-├── backend/app.py                      # FastAPI 实时 CPU/GPU 推理服务（含 `/api/health`, `/cases`, `/analyze`, `/metrics`）
+│   ├── models/multiscale_resnet1d.py       # 多尺度 SE-ResNet-1D 骨干与训练期 FeatureProjector
+│   ├── training/distillation.py            # ConfidenceGatedDualKDLoss 核心蒸馏损失实现
+│   ├── explain/gradcam1d.py                # PyTorch 1D Grad-CAM++ 与闭式解析等价实现
+│   ├── explain/signal_metrics.py           # Pan-Tompkins QRS R 波检测、BPM、SDNN、RMSSD 与信噪比估算
+│   ├── robustness/noise.py                 # 四类可穿戴伪影的 ±0.2 dB 精确校准注入器
+│   ├── data/{ptbxl.py, ecg_io.py}          # 严格零患者泄漏划分 + Apple Watch / CSV / WFDB 通用解析器
+│   └── cli.py                              # `cardiodistill predict` 独立命令行工具
+├── backend/app.py                          # FastAPI 实时 CPU/GPU 推理服务（含 `/api/health`, `/cases`, `/analyze`, `/metrics`）
 ├── frontend/
-│   ├── src/engine/                     # 纯 TypeScript 浏览器离线 ONNX WASM 推理、解析、QRS 计算与噪声引擎
-│   ├── src/components/                 # MonitorView · DistillView · NoiseLabView · ImportModal
-│   └── dist/                           # 已打包静态资源（含 2.91 MB ONNX 与 14.16 MB 精简 WASM，免装 Node.js / Python）
+│   ├── src/engine/                         # 纯 TypeScript 浏览器离线 ONNX WASM 推理、解析、QRS 计算与噪声引擎
+│   ├── src/components/                     # MonitorView · DistillView · NoiseLabView · ImportModal
+│   └── dist/                               # 已打包静态资源（含 2.85 MB ONNX 与 14.16 MB 精简 WASM，免装 Node.js / Python）
 ├── checkpoints/                        # 已收录 Teacher-12L、Baseline-1L、CardioDistill-1L 标准权重及 ONNX 文件
 ├── demo_assets/cases.json              # 12 例匿名 Fold-10 真实测试波形（零数据集开箱即用）
 ├── scripts/                            # 训练、导出 ONNX、生成 300 DPI 图表、生成 Word 论文与一键启动脚本
@@ -397,7 +406,7 @@ pytest tests/test_core.py tests/test_api.py tests/test_onnx_and_io.py -q
 <details>
 <summary><b>Q1：单导联蒸馏后 AUROC 只比基线高一点，为什么还要做双层门控蒸馏？</b></summary>
 
-在物理只给 1 路肢体导联（Lead I）时，后壁/前壁心梗的空间信息本就存在物理缺失，单靠知识蒸馏不可能违背信息论达到 12 导联的 `0.9115`。但实验中：**（1）三随机种子 AUROC 方差从 `±0.0017` 收敛到 `±0.0005`（稳定性提升 70.6%）**；**（2）单导联 Macro-F1 与 STTC 均达到最佳（`0.6172` 与 `0.8803`）**；**（3）模型权重完全同尺寸（0.74M），推理无任何额外计算代价**。更重要的是，我们用真实实验诚实界定了单导联的信息上限与 `I+II` 双导联的工程甜点（`0.8852`）。
+在物理只给 1 路肢体导联（Lead I）时，后壁/前壁心梗的空间信息本就存在物理缺失，单靠知识蒸馏不可能违背信息论达到 12 导联的 `0.9115`（差距约 `7.6` 个百分点）。但实验中：**（1）三随机种子 AUROC 方差从 `±0.0017` 收敛到 `±0.0005`（稳定性提升 70.6%）**；**（2）单导联 Macro-F1 与 STTC 均达到最佳（`0.6172` 与 `0.8803`）**；**（3）模型权重完全同尺寸（0.74M），推理无任何额外计算代价**。更重要的是，我们用真实实验诚实界定了单导联的信息上限与 `I+II` 双导联的工程甜点（`0.8852–0.8856`，弥补单导联基线与同种子教师间约 `63%–64%` 的差距）。
 
 </details>
 
@@ -411,7 +420,7 @@ pytest tests/test_core.py tests/test_api.py tests/test_onnx_and_io.py -q
 <details>
 <summary><b>Q3：浏览器里没有 PyTorch 自动求导引擎，1D Grad-CAM++ 热力图难道是假动画吗？</b></summary>
 
-不是假动画。我们利用 `MultiScaleSEResNet1D` 末层卷积输出与线性分类头之间存在全局均值池化 + 最大池化（GAP + GMP）的数学结构，推导出梯度闭式解析解并在 TypeScript 中逐点实现，经 `tests/test_onnx_and_io.py` 验证与 PyTorch 原生 `autograd` 版 `GradCAM1DPlusPlus` 在全五类上的最大绝对误差均小于 `5e-4`。
+不是假动画。我们利用 `MultiScaleSEResNet1D` 末层卷积输出与线性分类头之间存在全局均值池化 + 最大池化（GAP + GMP）的数学结构，推导出梯度闭式解析解并在 TypeScript 中逐点实现，经 `tests/test_onnx_and_io.py` 实测与 PyTorch 原生 `autograd` 版 `GradCAM1DPlusPlus` 在全五类上的最大绝对误差仅为 `3.53e-5`（远低于 `5e-4` 验收阈值）。
 
 </details>
 
@@ -426,4 +435,4 @@ pytest tests/test_core.py tests/test_api.py tests/test_onnx_and_io.py -q
 
 ## 📜 开源协议与引用
 
-本项目基于 [MIT License](LICENSE) 开源发布，PTB-XL 数据引用遵循 PhysioNet 官方授权协议。学术引用元数据见 [CITATION.cff](CITATION.cff)。
+本项目基于 [MIT License](LICENSE) 开源发布，PTB-XL 数据引用遵循 PhysioNet 官方授权协议。课程论文原文见 [《基于置信度门控跨导联蒸馏的单导联心电筛查与离线归因》](paper/102400225_邱青鹏_医学人工智能导论.docx)，学术引用元数据见 [CITATION.cff](CITATION.cff)。

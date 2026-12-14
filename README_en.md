@@ -5,8 +5,8 @@
 <p align="center">
   <a href="README.md"><b>🇨🇳 简体中文主页</b></a> &nbsp;|&nbsp;
   <a href="README_en.md"><b>🇺🇸 English Documentation</b></a> &nbsp;|&nbsp;
-  <a href="paper/course_paper.docx"><b>📄 Course Paper (Word)</b></a> &nbsp;|&nbsp;
-  <a href="docs/assets/cardiodistill-explainer-zh.mp4"><b>🎬 Narrated Video (02:21)</b></a>
+  <a href="paper/102400225_邱青鹏_医学人工智能导论.docx"><b>📄 Course Paper (Word)</b></a> &nbsp;|&nbsp;
+  <a href="docs/assets/cardiodistill-explainer-zh.mp4"><b>🎬 Narrated Video (02:22)</b></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#-narrated--edited-explainer-video-0221">🎬 Video Walkthrough</a> &nbsp;·&nbsp;
+  <a href="#video-walkthrough">🎬 Video Walkthrough</a> &nbsp;·&nbsp;
   <a href="#-key-innovations">💡 Innovations</a> &nbsp;·&nbsp;
   <a href="#-apple-liquid-glass-interactive-workbench">🖥️ Workbench Tour</a> &nbsp;·&nbsp;
   <a href="#-architecture--mathematical-formulation">📐 Architecture</a> &nbsp;·&nbsp;
@@ -30,51 +30,52 @@
 ---
 
 > [!IMPORTANT]
-> **Research & Non-Diagnostic Disclaimer**: CardioDistill is an open-source medical AI research and educational platform developed for *Introduction to Medical Artificial Intelligence*. All probabilities and saliency maps reflect statistical neural network behavior on public ECG cohorts and **must never be used for real-world clinical diagnosis or patient management**.
+> **Research & Non-Diagnostic Disclaimer**: CardioDistill is an open-source medical AI research and educational platform accompanying the *Introduction to Medical Artificial Intelligence* course paper [*Single-Lead ECG Screening and Offline Attribution via Confidence-Gated Cross-Lead Knowledge Distillation*](paper/102400225_邱青鹏_医学人工智能导论.docx). All probabilities and saliency maps reflect statistical neural network behavior on public ECG cohorts and **must never be used for real-world clinical diagnosis or patient management**.
 
 ## ⚡ 30-Second Executive Summary
 
-Single-lead wearable ECGs (typically Lead I) face a structural spatial-modality gap compared to standard 12-lead clinical ECGs. **CardioDistill** distills spatiotemporal knowledge from a frozen 12-lead teacher (`2.97M` parameters) into a compact single-lead student (`0.74M` parameters) via **sample-wise confidence-gated dual distillation**, then exports self-contained `2.91 MB` ONNX models that run **100% locally in any browser via WebAssembly** with zero Python installation and support drag-and-drop **Apple Watch / Apple Health ECG CSV** analysis.
+Single-lead wearable ECGs (typically Lead I) face a structural spatial-modality gap compared to standard 12-lead clinical ECGs. **CardioDistill** distills spatiotemporal knowledge from a frozen 12-lead teacher (`2.97M` parameters) into a compact single-lead student (`0.74M` parameters) via **sample-wise confidence-gated dual distillation**, then exports self-contained `2.85 MB` (`2,914.4 KB`) ONNX models that run **100% locally in any browser via WebAssembly** with zero Python installation and support drag-and-drop **Apple Watch / Apple Health ECG CSV** analysis.
 
 | Dimension | Verified Result | Impact |
 | :--- | :--- | :--- |
 | **Compression** | **`2,967,685` → `742,405` params (`-74.98%`)** | Teacher and projector discarded after training; zero edge overhead |
-| **Latency** | **CPU `5.48 ms` (`2.04×` speedup) · Browser WASM `17.2 ms`** | Real-time edge inference and client-side privacy execution |
+| **Latency** | **CPU `5.48 ms` (`2.04×` speedup) · Browser WASM `17.2–20.9 ms`** | Real-time edge inference and client-side privacy execution |
 | **Distillation Stability** | **Macro-F1 `0.6172` · 3-Seed Variance `↓70.6%`** | Strongest 1L F1 with `±0.0005` AUROC standard deviation across seeds |
-| **Attribution Parity** | **Closed-Form 1D Grad-CAM++ diff `< 5e-4`** | Exact gradient-free attribution directly inside browser WebAssembly |
+| **Attribution Parity** | **Closed-Form 1D Grad-CAM++ max diff `3.53e-5` (`< 5e-4`)** | Exact gradient-free attribution directly inside browser WebAssembly |
 | **Real Wearable Data** | **Apple Watch `512 Hz` CSV + 10s Sliding Window** | Auto-detects metadata headers, European comma decimals & multi-lead CSVs |
 | **Reproducibility** | **25/25 Pytest + CI + 300 DPI Figures + Course Paper** | Launches out of the box with zero PTB-XL download or Node.js setup |
 
 ---
 
-## 🎬 Narrated & Edited Explainer Video (02:21)
+<a id="video-walkthrough"></a>
+## 🎬 Narrated & Edited Explainer Video (02:22 · Word-Synced Live Captions)
 
-https://github.com/user-attachments/assets/489af7bd-2c0f-47af-a403-2caf3b5d0bf5
+https://github.com/user-attachments/assets/8d766f89-70e3-4c15-a6ec-b871ecaef08a
 
 <p align="center">
-  <sub><b>🎬 1280×720 · 24fps · 02:21 · Chinese neural voiceover, synced captions &amp; ambient soundtrack · Repo backup: <a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a></b></sub>
+  <sub><b>🎬 1280×720 · 24fps · 02:22 · Chinese neural voiceover, word-level live karaoke captions &amp; ambient soundtrack · Repo backup: <a href="docs/assets/cardiodistill-explainer-zh.mp4"><code>docs/assets/cardiodistill-explainer-zh.mp4</code></a> · <a href="docs/assets/cardiodistill-explainer-zh.srt"><code>SRT Captions</code></a></b></sub>
 </p>
 
 ### Chapter Timeline
 
 | Ch. | Time | Duration | Highlight |
 | :---: | :---: | :---: | :--- |
-| **01** | `00:00 - 00:19` | `19.7s` | Animated ECG cold-open & wearable single-lead spatial gap |
+| **01** | `00:00 - 00:19` | `19.6s` | Animated ECG cold-open & wearable single-lead spatial gap |
 | **02** | `00:19 - 00:36` | `16.5s` | Confidence-gated response + MLP feature distillation architecture (`g_i ∈ [0.2, 1.0]`) |
-| **03** | `00:36 - 00:52` | `15.8s` | Live MonitorView: 60fps sweep, dual-tone 1D Grad-CAM++, Pan-Tompkins HR/SDNN, 12-lead toggle |
-| **04** | `00:52 - 01:09` | `16.9s` | Optical-fiber distillation topology (`MI` confidence jump `63.5% → 94.4%`, `+30.9%`) |
+| **03** | `00:36 - 00:51` | `15.7s` | Live MonitorView: 60fps sweep, dual-tone 1D Grad-CAM++, Pan-Tompkins HR/SDNN, 12-lead toggle |
+| **04** | `00:51 - 01:09` | `17.8s` | Optical-fiber distillation topology (`MI` confidence jump `63.5% → 94.4%`, `+30.9%`) |
 | **05** | `01:09 - 01:26` | `17.3s` | `±0.2 dB` calibrated Noise Stress Lab & coaxial residual diff + high-freq boundary |
-| **06** | `01:26 - 01:45` | `19.0s` | Pure-browser Offline ONNX WASM toggle + 30s `512 Hz` Apple Watch CSV 10s sliding window |
-| **07** | `01:45 - 02:01` | `16.5s` | PTB-XL 3-seed benchmarks, `NoGate` / `Lead II` / `I+II` ablations & noise degradation |
-| **08** | `02:01 - 02:20` | `19.0s` | `cardiodistill predict` CLI walkthrough, `25/25 Pytest`, and non-diagnostic disclaimer |
+| **06** | `01:26 - 01:45` | `18.9s` | Pure-browser Offline ONNX WASM toggle + 30s `512 Hz` Apple Watch CSV 10s sliding window |
+| **07** | `01:45 - 02:03` | `17.7s` | PTB-XL 3-seed benchmarks, `NoGate` / `Lead II` / `I+II` ablations & noise degradation |
+| **08** | `02:03 - 02:22` | `18.9s` | `cardiodistill predict` CLI walkthrough, `25/25 Pytest`, and non-diagnostic disclaimer |
 
 ---
 
 ## 💡 Key Innovations
 
 1. **Confidence-Gated Dual Cross-Lead KD (`ConfidenceGatedDualKDLoss`)**: Combines temperature-scaled multi-label sigmoid distillation (`τ = 2.0`) with training-only nonlinear MLP embedding alignment weighted by sample-wise teacher-label agreement $g_i \in [0.2, 1.0]$.
-2. **Closed-Form Analytical 1D Grad-CAM++ in Browser WASM**: Derives exact Stage-4 gradients across GAP + GMP pooling so browser WebAssembly computes `< 5e-4`-accurate temporal heatmaps without autograd.
-3. **Privacy-First Browser ONNX Runtime + Smart Apple Watch Importer**: Bundles `2.91 MB` `.onnx` models and lean `14.16 MB` WASM runtime (`ort-wasm-simd-threaded.wasm`), parsing Apple Health `512 Hz` CSVs, 12-lead CSVs, and 2-column time-series with anti-aliased decimation.
+2. **Closed-Form Analytical 1D Grad-CAM++ in Browser WASM**: Derives exact Stage-4 gradients across GAP + GMP pooling so browser WebAssembly computes temporal heatmaps without autograd (`3.53e-5` max absolute error vs PyTorch, well under `< 5e-4`).
+3. **Privacy-First Browser ONNX Runtime + Smart Apple Watch Importer**: Bundles `2.85 MB` (`2,914.4 KB`) `.onnx` models and lean `14.16 MB` WASM runtime (`ort-wasm-simd-threaded.wasm`), running in `17.2–20.9 ms` while parsing Apple Health `512 Hz` CSVs, 12-lead CSVs, and 2-column time-series with anti-aliased decimation.
 4. **±0.2 dB Calibrated Noise Stress Testing**: Evaluates respiratory baseline wander, burst EMG, near-Nyquist 50 Hz interference, and combined artifacts with coaxial residual shading.
 
 ---
@@ -129,7 +130,7 @@ https://github.com/user-attachments/assets/489af7bd-2c0f-47af-a403-2caf3b5d0bf5
 ```mermaid
 flowchart TB
     I["Patient-Disjoint PTB-XL (12×1000) / Apple Watch 512 Hz CSV (1×1000)"] --> T["Frozen 12L Teacher (2.97M)"]
-    I --> S["Edge 1L Student (0.74M · 5.48 ms CPU · 2.91 MB ONNX)"]
+    I --> S["Edge 1L Student (0.74M · 5.48 ms CPU · 2.85 MB ONNX)"]
     T --> G["Sample Confidence Gate g_i = clip(1 - |σ(z_T) - y|, 0.2, 1.0)"]
     G --> L["Dual Response + MLP Feature KD (Training Only)"]
     L -.-> S
@@ -160,11 +161,19 @@ Strict zero-overlap verification on **PTB-XL v1.0.3 (100 Hz)**: Train `17,084` r
   <img src="paper/figures/fig6_waveform_attribution.png" alt="1D Grad-CAM++ Attribution" width="32%"/>
 </p>
 
+### Honest Boundaries & Key Findings
+
+* **Three-seed variance & single-seed gate ablation**: Three seeds only coarsely estimate variance, so `0.001`-level AUROC gaps should not be over-interpreted. Removing confidence gating (`NoGate`, single seed) shifts `AUROC 0.8360 → 0.8349` and `F1 0.6183 → 0.6162` (`ECE 0.0480` vs `0.0512`, `STTC 0.8811` vs `0.8805`), within the magnitude of 3-seed variance — indicating a modest positive trend requiring multi-seed confirmation.
+* **Single-lead ceiling vs `I + II` dual-lead hardware**: Lead I still trails the 12L teacher (`0.8357` vs `0.9115`, `~7.6` percentage points). Switching to Lead II improves overall discrimination while keeping `CD` flat (`0.8701` vs `0.8707`); adding a second orthogonal electrode (`I + II`, `0.8852–0.8856`) closes `~63%–64%` of the gap to the same-seed 12L teacher (`0.9148`).
+* **Calibration & `5 dB` high-frequency noise limits**: Response KD raises calibration error (`ECE 0.0220 → 0.0427`, addressable via validation-set temperature scaling) and degrades faster than the baseline under `5 dB` near-Nyquist `50 Hz` (`0.8174 ± 0.0172` vs `0.8266 ± 0.0031`) and strong EMG bursts (`0.8249 ± 0.0056` vs `0.8272 ± 0.0010`), motivating pre-decimation notch filtering on `250–512 Hz` hardware and Noisy Student-style consistency distillation.
+* **External cohort validation**: PTB-XL comes from European clinical resting ECGs; cross-center validation on independent cohorts (such as CPSC2018) and real wearable follow-up cohorts remains future work.
+
 ---
 
 ## 🗂️ Repository Tour for Reviewers
 
-* [`paper/course_paper.docx`](paper/course_paper.docx) & [`paper/course_paper.md`](paper/course_paper.md) — Complete Chinese academic paper with 7 embedded figures and 12 verified references.
+* [`paper/102400225_邱青鹏_医学人工智能导论.docx`](paper/102400225_邱青鹏_医学人工智能导论.docx) & [`paper/course_paper.md`](paper/course_paper.md) — Complete Chinese academic paper (*Single-Lead ECG Screening and Offline Attribution via Confidence-Gated Cross-Lead Knowledge Distillation*) with 4 three-line tables, 7 embedded figures, and 16 verified references.
+* [`docs/assets/cardiodistill-explainer-zh.mp4`](docs/assets/cardiodistill-explainer-zh.mp4) & [`docs/assets/cardiodistill-explainer-zh.srt`](docs/assets/cardiodistill-explainer-zh.srt) — 02:22 narrated walkthrough video with word-synced live captions and companion SRT file.
 * [`src/cardiodistill/`](src/cardiodistill) — Backbone, confidence-gated dual KD loss, analytical 1D Grad-CAM++, Pan-Tompkins metrics, calibrated noise injector, ECG file I/O, and CLI.
 * [`backend/app.py`](backend/app.py) & [`frontend/`](frontend) — Dual-engine FastAPI + React/ONNX-WASM Liquid Glass workbench with pre-built `frontend/dist/`.
 * [`tests/`](tests) — 25/25 passing unit, API, ONNX numerical parity (`< 1e-4` logits, `< 5e-4` Grad-CAM++), and parser tests.
